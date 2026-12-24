@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro'
+import ProjectModalCards from '../components/ProjectModalCards'
+---
+<Layout title="Portfolio">
+  <h1 class="text-4xl tracking-tight sm:text-5xl">Portfolio</h1>
+  <p class="mt-2 text-neutral-600">Select a project card to view details and visit the live website.</p>
+  <ProjectModalCards client:visible />
+</Layout>
