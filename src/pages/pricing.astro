@@ -1,0 +1,203 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const plans = [
+  {
+    name: 'Landing Page',
+    price: 'Rp2M',
+    suffix: '/project',
+    desc: 'Focused single-page site designed to convert visitors into leads.',
+    cta: 'Start Landing Page',
+    featured: false,
+    features: [
+      'Responsive single-page layout',
+      'Custom typography & styling',
+      'WhatsApp & contact CTA',
+      'Basic SEO setup',
+    ],
+  },
+  {
+    name: 'Company Profile',
+    price: 'Rp5M',
+    suffix: '/project',
+    desc: 'Everything you need to build trust and showcase your brand professionally.',
+    cta: 'Start Company Profile',
+    featured: true,
+    badge: 'Most popular',
+    features: [
+      'Up to 6 custom pages',
+      'Portfolio & case study views',
+      'Lead inquiry / order form',
+      'Performance & mobile optimization',
+      '2 rounds of revisions',
+      'Launch & handover support',
+    ],
+  },
+  {
+    name: 'Web & Online Store',
+    price: 'Rp8M',
+    suffix: '/project',
+    desc: 'Scalable storefront or custom web app tailored to your business workflow.',
+    cta: 'Start Custom Project',
+    featured: false,
+    features: [
+      'Product catalog & categories',
+      'Admin dashboard & order management',
+      'Custom API integration',
+      'Priority support',
+      'Scalable architecture',
+    ],
+  },
+]
+
+const comparison = [
+  { feature: 'Custom responsive design', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'Number of pages', landing: '1 page', profile: 'Up to 6 pages', store: 'Unlimited', custom: 'Tailored' },
+  { feature: 'Delivery timeline', landing: '1 week', profile: '2–3 weeks', store: '3–4 weeks', custom: 'Agreed scope' },
+  { feature: 'UI/UX wireframe & prototype', landing: 'Basic', profile: '✓', store: '✓', custom: 'Full system' },
+  { feature: 'Copywriting & content guidance', landing: '✓', profile: '✓', store: '✓', custom: 'Dedicated' },
+  { feature: 'Mobile-first optimization', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'WhatsApp & contact CTA', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'Portfolio / case study views', landing: '—', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'Inquiry / consultation form', landing: '—', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'Product catalog & categories', landing: '—', profile: '—', store: '✓', custom: '✓' },
+  { feature: 'Admin dashboard & order management', landing: '—', profile: '—', store: '✓', custom: 'Custom roles' },
+  { feature: 'Custom API integration', landing: '—', profile: '—', store: '✓', custom: 'Unlimited' },
+  { feature: 'SEO & meta setup', landing: 'Basic', profile: 'On-page', store: 'On-page', custom: 'Advanced' },
+  { feature: 'Analytics setup (GA / Plausible)', landing: '—', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'Domain & hosting deployment', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'Performance & speed tuning', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
+  { feature: 'Revision rounds', landing: '1 round', profile: '2 rounds', store: '3 rounds', custom: 'Flexible' },
+  { feature: 'Post-launch bug support', landing: '14 days', profile: '30 days', store: '60 days', custom: 'Dedicated' },
+]
+---
+<Layout title="Pricing">
+  <section class="py-6">
+    <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">Pricing</span>
+    <h1 class="mt-3 text-4xl tracking-tight text-[#171717] sm:text-6xl">
+      Simple, transparent pricing
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-[#171717]/75">
+      50% deposit to start, remaining balance once approved and ready to launch. No hidden fees.
+    </p>
+  </section>
+
+  <section class="mt-10">
+    <div class="grid items-center gap-6 md:grid-cols-3">
+      {plans.map((plan) => (
+        <article
+          class={`flex flex-col justify-between rounded-2xl border p-7 sm:p-8 ${
+            plan.featured
+              ? 'border-[#171717] bg-white text-[#171717] shadow-xl md:scale-[1.04]'
+              : 'border-[#E8E8E8] bg-[#EDF2F4] text-[#171717]'
+          }`}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-sans text-lg font-bold">{plan.name}</h2>
+              {plan.badge && (
+                <span class="rounded-full bg-[#D90429] px-3 py-1 text-xs font-semibold text-white">
+                  {plan.badge}
+                </span>
+              )}
+            </div>
+
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold tracking-tight">{plan.price}</span>
+              <span class="text-sm text-[#171717]/60">
+                {plan.suffix}
+              </span>
+            </div>
+
+            <p class="mt-3 text-sm leading-relaxed text-[#171717]/70">
+              {plan.desc}
+            </p>
+
+            <a
+              href="/order"
+              class={`mt-7 block w-full rounded-full px-5 py-3 text-center text-sm font-bold no-underline transition-colors ${
+                plan.featured
+                  ? 'bg-[#D90429] text-white hover:bg-[#171717]'
+                  : 'bg-[#171717] text-white hover:bg-[#D90429]'
+              }`}
+            >
+              {plan.cta}
+            </a>
+
+            <div class="mt-7 border-t border-[#E8E8E8] pt-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#171717]/60">What's included</div>
+              <ul class="mt-4 space-y-3 text-sm">
+                {plan.features.map((feat) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
+                        plan.featured ? 'bg-[#D90429] text-white' : 'bg-[#171717] text-white'
+                      }`}
+                    >
+                      ✓
+                    </span>
+                    <span class="text-[#171717]/80">{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20 border-t border-[#E8E8E8] pt-14">
+    <h2 class="text-3xl tracking-tight text-[#171717] sm:text-4xl">Compare what’s included</h2>
+    <p class="mt-2 text-sm text-[#171717]/65">
+      See every deliverable side by side before choosing your package.
+    </p>
+
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-[#E8E8E8] bg-white">
+      <table class="w-full min-w-[740px] border-collapse text-left text-sm">
+        <thead class="border-b border-[#E8E8E8] bg-[#EDF2F4]">
+          <tr>
+            <th class="px-6 py-4 font-bold text-[#171717]">Feature</th>
+            <th class="px-6 py-4 text-center font-bold text-[#171717]">Landing Page</th>
+            <th class="px-6 py-4 text-center font-bold text-[#D90429]">Company Profile</th>
+            <th class="px-6 py-4 text-center font-bold text-[#171717]">Web &amp; Store</th>
+            <th class="px-6 py-4 text-center font-bold text-[#171717]">Custom</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E8E8E8]">
+          {comparison.map((row) => (
+            <tr class="hover:bg-[#EDF2F4]/40">
+              <td class="px-6 py-4 font-medium text-[#171717]">{row.feature}</td>
+              <td class={`px-6 py-4 text-center ${row.landing === '✓' ? 'font-bold text-[#1F7A50]' : row.landing === '—' ? 'text-[#8D99AE]' : 'text-[#171717]/80'}`}>
+                {row.landing}
+              </td>
+              <td class={`px-6 py-4 text-center bg-[#EDF2F4]/30 ${row.profile === '✓' ? 'font-bold text-[#1F7A50]' : row.profile === '—' ? 'text-[#8D99AE]' : 'font-semibold text-[#171717]'}`}>
+                {row.profile}
+              </td>
+              <td class={`px-6 py-4 text-center ${row.store === '✓' ? 'font-bold text-[#1F7A50]' : row.store === '—' ? 'text-[#8D99AE]' : 'font-semibold text-[#171717]'}`}>
+                {row.store}
+              </td>
+              <td class={`px-6 py-4 text-center ${row.custom === '✓' ? 'font-bold text-[#1F7A50]' : 'font-semibold text-[#D90429]'}`}>
+                {row.custom}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-20 rounded-2xl bg-[#0a0a0a] p-10 text-center text-white" data-theme="dark">
+    <h2 class="text-3xl tracking-tight sm:text-4xl">Need something custom?</h2>
+    <p class="mx-auto mt-3 max-w-md text-sm text-neutral-300">
+      Tell us about your project goals and we will prepare a clear, tailored quote.
+    </p>
+    <a
+      href="/order"
+      class="mt-7 inline-flex items-center gap-2 rounded-full bg-[#D90429] px-7 py-3.5 text-sm font-bold text-white no-underline hover:bg-[#EF233C]"
+    >
+      Start a project →
+    </a>
+  </section>
+</Layout>
