@@ -26,12 +26,84 @@
 .reveal {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  filter: none;
+}
+
+.reveal-soft {
+  opacity: 0;
+  transform: none;
+}
+
+.reveal-slide-up {
+  opacity: 0;
+  transform: translateY(34px);
+}
+
+.reveal-slide-left {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+
+.reveal-slide-right {
+  opacity: 0;
+  transform: translateX(28px);
+}
+
+.reveal-drop {
+  opacity: 0;
+  transform: translateY(-22px);
+}
+
+.reveal-tilt {
+  opacity: 0;
+  transform: perspective(900px) translateY(22px) rotateX(4deg) scale(0.97);
+}
+
+.reveal-pop {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  filter: blur(4px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible .reveal-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.reveal-slide-item {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    background-color 0.2s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible .reveal-slide-item {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .card-hover {
@@ -41,6 +113,22 @@
 .card-hover:hover {
   transform: translateY(-3px);
   border-color: #171717;
+}
+
+details {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: block-size 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, content-visibility 0.55s allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
 }
 
 @keyframes ctaPulse {
@@ -119,9 +207,59 @@
 .deploy-arrow { animation: deployArrow 2.4s ease-in-out infinite; }
 .deploy-progress { animation: progressFill 2.8s ease-in-out infinite; }
 
+@keyframes techLoop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.tech-loop-wrap {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.tech-loop-track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  padding-right: 12px;
+  animation: techLoop 18s linear infinite;
+}
+
+.tech-loop-wrap:hover .tech-loop-track {
+  animation-play-state: paused;
+}
+
 .chat-bubble-l { animation: bubbleLeft 3s ease-in-out infinite; }
 .chat-bubble-r { animation: bubbleRight 3s ease-in-out infinite; }
 .pen-nib { animation: penMove 3s ease-in-out infinite; }
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+.faq-panel > div {
+  overflow: hidden;
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-chevron {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -143,9 +281,12 @@
   .pen-nib {
     animation: none;
   }
-  .reveal {
+  .reveal,
+  .reveal-item,
+  .reveal-slide-item {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
   .card-hover,
