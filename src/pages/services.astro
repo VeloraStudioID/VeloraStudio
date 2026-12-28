@@ -4,41 +4,38 @@ import Layout from '../layouts/Layout.astro'
 const categories = [
   {
     index: '01',
-    title: 'Web Design',
-    desc: 'Responsive, clear websites shaped around your brand and customer journey.',
+    title: 'Web Development',
+    desc: 'Responsive, fast websites and web applications built around your business goals.',
     items: [
-      { name: 'Website & Company Profile', desc: 'Multi-page brand websites that build trust and make inquiries effortless.', includes: 'Wireframing · UI/UX · Responsive Build · SEO Structure', link: '/portfolio/dapur-sari', linkLabel: 'Dapur Sari' },
-      { name: 'Landing Page Design', desc: 'Focused single-page layouts engineered to explain value and convert visitors.', includes: 'Lead Generation · Product Launch · Sales Page · Mobile Flow', link: '/portfolio/velora-system', linkLabel: 'Velora System' },
-      { name: 'Marketing Website', desc: 'Fast, content-friendly websites built to reach wider audiences and grow leads.', includes: 'Corporate · Startup · SaaS · Campaign Pages', link: '/portfolio/dapur-sari', linkLabel: 'Dapur Sari' },
+      { name: 'Website & Company Profile', desc: 'Multi-page brand websites that build trust and make inquiries effortless.', includes: 'UI/UX · Responsive Layout · SEO Structure · Contact CTA', link: '/portfolio/dapur-sari', linkLabel: 'Dapur Sari' },
+      { name: 'Landing Page', desc: 'Focused single-page layouts engineered to explain value and convert visitors.', includes: 'Lead Generation · Product Launch · Sales Page · Mobile Flow', link: '/portfolio/velora-system', linkLabel: 'Velora System' },
       { name: 'E-Commerce & Catalog', desc: 'Organized online stores with smooth category browsing and WhatsApp checkout.', includes: 'Product Catalog · Filtering · Checkout Flow · Mobile Commerce', link: '/portfolio/toko-rumah-kita', linkLabel: 'Toko Rumah Kita' },
+      { name: 'Web App & Dashboard', desc: 'Turn complex reporting and workflows into calm, readable web applications.', includes: 'SaaS UI · Admin Panels · API Integration · Data Tables', link: '/portfolio/finly-dashboard', linkLabel: 'Finly Dashboard' },
+      { name: 'Booking System', desc: 'Online schedule, service selection, and reservation flows built for clarity.', includes: 'Schedules · Service Tiers · Instant Inquiry · Mobile-First', link: '/portfolio/klinik-sehat', linkLabel: 'Klinik Sehat' },
     ],
   },
   {
     index: '02',
-    title: 'Product Design',
-    desc: 'Intuitive digital product interfaces across web apps, dashboards, and mobile.',
+    title: 'Mobile App',
+    desc: 'Intuitive iOS and Android applications crafted for speed and everyday usability.',
     items: [
-      { name: 'Mobile App Design', desc: 'Clean iOS and Android screens crafted for speed and everyday usability.', includes: 'Consumer App · Lifestyle · Marketplace · Interactive Prototype', link: '/portfolio/habit-loop', linkLabel: 'Habit Loop' },
-      { name: 'SaaS & Web Apps', desc: 'Scalable software interfaces focused on simple workflows and clear hierarchy.', includes: 'B2B / B2C SaaS · Onboarding · User Flows · Design Handoff', link: '/portfolio/finly-dashboard', linkLabel: 'Finly Dashboard' },
-      { name: 'Dashboard Interfaces', desc: 'Turn complex reporting and metrics into calm, readable executive views.', includes: 'Analytics · Sales & CRM · Admin Panels · Data Tables', link: '/portfolio/finly-dashboard', linkLabel: 'Finly Dashboard' },
+      { name: 'Business App', desc: 'Customer-facing mobile apps that streamline services and boost retention.', includes: 'iOS & Android · User Flows · Push Ready · Clean UI', link: '/portfolio/habit-loop', linkLabel: 'Habit Loop' },
+      { name: 'Mobile Commerce', desc: 'Fast mobile shopping experiences with smooth browsing and ordering.', includes: 'Catalog · Cart & Checkout · Order Status · Mobile UX', link: '/portfolio/toko-rumah-kita', linkLabel: 'Toko Rumah Kita' },
+      { name: 'Internal & Field App', desc: 'Lightweight mobile tools for teams working on the move or in the field.', includes: 'Task Check-in · Data Capture · Offline Ready · Simple UI', link: '/portfolio/klinik-sehat', linkLabel: 'Klinik Sehat' },
+      { name: 'Productivity & Lifestyle App', desc: 'Calm, distraction-free apps designed around daily habits and routines.', includes: 'Habit Tracking · Streaks · Prototyping · Mobile UI Kit', link: '/portfolio/habit-loop', linkLabel: 'Habit Loop' },
+      { name: 'Mobile Game', desc: 'Engaging casual mobile game interfaces, assets, and interactive flows.', includes: 'Game UI · Motion Feel · Cross-Platform · Polish', link: '/order', linkLabel: 'Start a brief' },
     ],
   },
   {
     index: '03',
-    title: 'Branding & Visuals',
-    desc: 'Cohesive visual identities, logos, and presentation assets built for consistency.',
+    title: 'Desktop Software',
+    desc: 'Reliable, fast desktop applications tailored for daily business operations and creative work.',
     items: [
-      { name: 'Logo & Brand Identity', desc: 'Memorable marks, color systems, and guidelines tailored to your audience.', includes: 'Logo Mark · Color & Type · Brand Guidelines · Collateral', link: '/portfolio/velora-system', linkLabel: 'Velora System' },
-      { name: 'Graphic & Pitch Decks', desc: 'Sharp digital graphics and clear presentation decks that tell your story.', includes: 'Social Graphics · Pitch Deck · Annual Report · Infographics', link: '/portfolio/dapur-sari', linkLabel: 'Dapur Sari' },
-    ],
-  },
-  {
-    index: '04',
-    title: 'Development',
-    desc: 'Fast, maintainable engineering using modern stacks ready for real growth.',
-    items: [
-      { name: 'Custom Web Development', desc: 'Responsive Astro & React builds optimized for speed, SEO, and accessibility.', includes: 'Astro & React · API Integration · CMS Setup · Speed Tuning', link: '/portfolio/klinik-sehat', linkLabel: 'Klinik Sehat' },
-      { name: 'App & Dashboard Build', desc: 'End-to-end web and mobile applications from frontend UI to backend API.', includes: 'Cross-Platform · Admin Panels · Deployment · Bug Support', link: '/portfolio/finly-dashboard', linkLabel: 'Finly Dashboard' },
+      { name: 'Point of Sale & Inventory', desc: 'Fast cashier workflows, stock tracking, and sales reporting in one desktop app.', includes: 'POS Flow · Stock Management · Receipts · Reporting', link: '/order', linkLabel: 'Request quote' },
+      { name: 'Business Management', desc: 'Internal operations software built to replace messy spreadsheets.', includes: 'Dashboards · Staff Roles · Export Reports · Workflows', link: '/portfolio/finly-dashboard', linkLabel: 'Finly Dashboard' },
+      { name: 'Audio & Creative Tools', desc: 'Focused creative utilities with responsive controls and clean dark interfaces.', includes: 'Custom Controls · Low-Latency UI · Presets · Export', link: '/order', linkLabel: 'Request quote' },
+      { name: 'Automation & Utility', desc: 'Lightweight desktop tools that automate repetitive daily tasks.', includes: 'Batch Tasks · File Workflows · Shortcuts · Cross-Platform', link: '/order', linkLabel: 'Request quote' },
+      { name: 'Desktop Customization', desc: 'Tailored themes, widgets, and productivity interfaces for modern desktops.', includes: 'Custom Themes · Widgets · Minimal UI · Fast Runtime', link: '/order', linkLabel: 'Request quote' },
     ],
   },
 ]
@@ -130,7 +127,7 @@ const faqs = [
     </div>
   </section>
 
-  <section data-theme="dark" class="full-bleed bg-[#0a0a0a] py-20 text-center text-white">
+  <section data-theme="dark" class="full-bleed -mb-8 border-b border-white/10 bg-[#0a0a0a] py-20 text-center text-white">
     <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <h2 class="text-3xl tracking-tight sm:text-5xl">Ready to build your product?</h2>
       <p class="mx-auto mt-3 max-w-md text-sm text-neutral-400 sm:text-base">
