@@ -34,6 +34,7 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overscroll-behavior-y: none;
     background: var(--white);
     color: var(--navy);
   }
@@ -44,6 +45,7 @@
     color: var(--navy);
     line-height: 1.7;
     overflow-x: clip;
+    overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -66,6 +68,28 @@
 .full-bleed {
   width: 100vw;
   margin-left: calc(50% - 50vw);
+}
+
+.hero-curve-bg {
+  background-color: #0a0a0a;
+  background-image:
+    radial-gradient(ellipse 60% 55% at 78% 78%, rgba(217, 4, 41, 0.09), transparent 70%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+
+.card-grid-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 75% 75% at 85% 20%, rgba(217, 4, 41, 0.05), transparent 65%),
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
 }
 
 .work-squiggle-bg {
