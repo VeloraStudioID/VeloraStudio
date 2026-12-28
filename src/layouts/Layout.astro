@@ -3,27 +3,17 @@ import '../styles/global.css'
 
 const { title } = Astro.props
 const menu = [
-  ['/portfolio', 'Portfolio', 'portfolio'],
-  ['/about', 'About', ''],
+  ['/about', 'Studio', ''],
   ['/services', 'Services', 'services'],
-  ['/pricing', 'Pricing', ''],
+  ['/pricing', 'Subscription', ''],
   ['/contact', 'Contact', ''],
 ]
 
-const megaPortfolio = [
-  { name: 'Company Profile', type: 'Brand Website', desc: 'Showcases your brand story, services, team, and client trust.', href: '/portfolio', icon: 'compro' },
-  { name: 'Landing Page', type: 'Campaign Site', desc: 'Single-page layouts built to explain value and drive leads.', href: '/portfolio', icon: 'landing' },
-  { name: 'E-Commerce Catalog', type: 'Online Store', desc: 'Displays products, categories, pricing, and easy order flows.', href: '/portfolio', icon: 'catalog' },
-  { name: 'Booking & Service Site', type: 'Service Platform', desc: 'Presents schedules, service tiers, locations, and inquiries.', href: '/portfolio', icon: 'booking' },
-  { name: 'Web App & Dashboard', type: 'Custom System', desc: 'Internal tools, portals, and data views built for daily workflows.', href: '/portfolio', icon: 'dashboard' },
-  { name: 'Mobile App UI', type: 'iOS & Android', desc: 'Clean mobile interfaces designed for speed and everyday use.', href: '/portfolio', icon: 'mobile' },
-]
-
 const megaServices = [
-  { name: 'Landing Pages', desc: 'High-converting single-page sites ready to launch.', price: 'From Rp2,000,000', href: '/services' },
-  { name: 'Web Apps & Dashboards', desc: 'Custom portals, SaaS UI, and internal tools.', price: 'From Rp8,000,000', href: '/services' },
-  { name: 'Mobile Apps', desc: 'Clean iOS & Android product experiences.', price: 'From Rp12,000,000', href: '/services' },
-  { name: 'Brand & E-Commerce', desc: 'Company profiles and online storefronts.', price: 'From Rp5,000,000', href: '/services' },
+  { name: 'Landing Pages', desc: 'High-converting single-page sites ready to launch.', tag: 'Launch fast', href: '/services' },
+  { name: 'Web Apps & Dashboards', desc: 'Custom portals, SaaS UI, and internal tools.', tag: 'Most popular', href: '/services' },
+  { name: 'Mobile Apps', desc: 'Clean iOS & Android product experiences.', tag: 'iOS & Android', href: '/services' },
+  { name: 'Brand & E-Commerce', desc: 'Company profiles and online storefronts.', tag: 'Brand & store', href: '/services' },
 ]
 ---
 <html lang="en">
@@ -59,78 +49,6 @@ const megaServices = [
 
       <div id="mega-panel" class="mega-panel">
         <div class="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8">
-          <div data-mega-content="portfolio" class="hidden">
-            <div class="mb-5 flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-widest opacity-60">Project Categories</span>
-              <a href="/portfolio" class="text-xs font-semibold underline-offset-4 hover:underline no-underline">View all portfolio →</a>
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {megaPortfolio.map((item) => (
-                <a href={item.href} class="flex items-start gap-4 rounded-xl border border-current/15 p-4 no-underline transition-colors hover:border-current/40">
-                  <div class="shrink-0 pt-0.5 opacity-80">
-                    {item.icon === 'compro' && (
-                      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
-                        <rect x="4" y="6" width="28" height="24" rx="2" />
-                        <line x1="4" y1="12" x2="32" y2="12" />
-                        <rect x="8" y="16" width="12" height="4" rx="1" />
-                        <line x1="8" y1="24" x2="22" y2="24" />
-                      </svg>
-                    )}
-                    {item.icon === 'landing' && (
-                      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
-                        <rect x="4" y="6" width="28" height="24" rx="2" />
-                        <line x1="9" y1="14" x2="22" y2="14" />
-                        <line x1="9" y1="19" x2="18" y2="19" />
-                        <rect x="9" y="23" width="8" height="3.5" rx="1.5" />
-                      </svg>
-                    )}
-                    {item.icon === 'catalog' && (
-                      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
-                        <rect x="4" y="6" width="12" height="10" rx="1.5" />
-                        <rect x="20" y="6" width="12" height="10" rx="1.5" />
-                        <rect x="4" y="20" width="12" height="10" rx="1.5" />
-                        <rect x="20" y="20" width="12" height="10" rx="1.5" />
-                      </svg>
-                    )}
-                    {item.icon === 'booking' && (
-                      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
-                        <rect x="5" y="7" width="26" height="24" rx="2" />
-                        <line x1="5" y1="13" x2="31" y2="13" />
-                        <line x1="11" y1="4" x2="11" y2="9" />
-                        <line x1="25" y1="4" x2="25" y2="9" />
-                        <circle cx="13" cy="21" r="2" />
-                        <line x1="18" y1="21" x2="26" y2="21" />
-                      </svg>
-                    )}
-                    {item.icon === 'dashboard' && (
-                      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
-                        <rect x="4" y="6" width="28" height="24" rx="2" />
-                        <line x1="12" y1="6" x2="12" y2="30" />
-                        <rect x="16" y="11" width="12" height="6" rx="1" />
-                        <rect x="16" y="21" width="5" height="4" rx="1" />
-                        <rect x="23" y="21" width="5" height="4" rx="1" />
-                      </svg>
-                    )}
-                    {item.icon === 'mobile' && (
-                      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
-                        <rect x="10" y="3" width="16" height="30" rx="2.5" />
-                        <line x1="15" y1="7" x2="21" y2="7" />
-                        <rect x="13" y="11" width="10" height="8" rx="1" />
-                        <line x1="13" y1="23" x2="23" y2="23" />
-                        <circle cx="18" cy="28" r="1.2" fill="currentColor" />
-                      </svg>
-                    )}
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-semibold uppercase tracking-wider opacity-60">{item.type}</span>
-                    <div class="mt-0.5 font-bold">{item.name}</div>
-                    <p class="mt-1 text-xs opacity-70">{item.desc}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-
           <div data-mega-content="services" class="hidden">
             <div class="mb-5 flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-widest opacity-60">What We Build</span>
@@ -138,10 +56,10 @@ const megaServices = [
             </div>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {megaServices.map((item) => (
-                <a href={item.href} class="block rounded-xl border border-current/15 p-5 no-underline transition-colors hover:border-current/40">
-                  <div class="font-bold">{item.name}</div>
+                <a href={item.href} class="block rounded-xl border border-current/15 p-5 no-underline transition-colors hover:border-[#D90429]">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#D90429]">{item.tag}</span>
+                  <div class="mt-2 font-bold">{item.name}</div>
                   <p class="mt-1 text-xs opacity-70">{item.desc}</p>
-                  <div class="mt-3 text-xs font-semibold opacity-90">{item.price}</div>
                 </a>
               ))}
             </div>
