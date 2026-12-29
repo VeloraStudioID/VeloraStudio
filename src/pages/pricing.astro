@@ -3,47 +3,47 @@ import Layout from '../layouts/Layout.astro'
 
 const plans = [
   {
-    name: 'Landing Page',
-    price: 'Rp2M',
-    suffix: '/project',
-    desc: 'Focused single-page site designed to convert visitors into leads.',
-    cta: 'Start Landing Page',
+    name: 'Starter',
+    price: 'Starter',
+    suffix: 'custom quote',
+    desc: 'Focused digital product to validate your idea and launch fast on web or mobile.',
+    cta: 'Ask for estimate',
     featured: false,
     features: [
-      'Responsive single-page layout',
-      'Custom typography & styling',
-      'WhatsApp & contact CTA',
-      'Basic SEO setup',
-    ],
-  },
-  {
-    name: 'Company Profile',
-    price: 'Rp5M',
-    suffix: '/project',
-    desc: 'Everything you need to build trust and showcase your brand professionally.',
-    cta: 'Start Company Profile',
-    featured: true,
-    badge: 'Most popular',
-    features: [
-      'Up to 6 custom pages',
-      'Portfolio & case study views',
-      'Lead inquiry / order form',
-      'Performance & mobile optimization',
-      '2 rounds of revisions',
+      'Landing page or single-screen app',
+      'Custom UI/UX & responsive layout',
+      'Contact & WhatsApp CTA',
       'Launch & handover support',
     ],
   },
   {
-    name: 'Web & Online Store',
-    price: 'Rp8M',
-    suffix: '/project',
-    desc: 'Scalable storefront or custom web app tailored to your business workflow.',
-    cta: 'Start Custom Project',
+    name: 'Growth',
+    price: 'Growth',
+    suffix: 'custom quote',
+    desc: 'Built for growing businesses across web, mobile app, or brand presence.',
+    cta: 'Start free consultation',
+    featured: true,
+    badge: 'Most popular',
+    features: [
+      'Multi-page web or mobile app',
+      'Case studies, catalog, or booking flow',
+      'Lead inquiry / order system',
+      'Performance & UX optimization',
+      '2 rounds of revisions',
+      'Post-launch support',
+    ],
+  },
+  {
+    name: 'Custom',
+    price: 'Custom',
+    suffix: 'tailored scope',
+    desc: 'End-to-end web apps, mobile apps, or desktop software tailored to your workflow.',
+    cta: 'Discuss your project',
     featured: false,
     features: [
-      'Product catalog & categories',
-      'Admin dashboard & order management',
-      'Custom API integration',
+      'Web app, mobile app, or desktop software',
+      'Admin dashboard & custom APIs',
+      'Role-based access & integrations',
       'Priority support',
       'Scalable architecture',
     ],
@@ -51,24 +51,20 @@ const plans = [
 ]
 
 const comparison = [
-  { feature: 'Custom responsive design', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'Number of pages', landing: '1 page', profile: 'Up to 6 pages', store: 'Unlimited', custom: 'Tailored' },
-  { feature: 'Delivery timeline', landing: '1 week', profile: '2–3 weeks', store: '3–4 weeks', custom: 'Agreed scope' },
-  { feature: 'UI/UX wireframe & prototype', landing: 'Basic', profile: '✓', store: '✓', custom: 'Full system' },
-  { feature: 'Copywriting & content guidance', landing: '✓', profile: '✓', store: '✓', custom: 'Dedicated' },
-  { feature: 'Mobile-first optimization', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'WhatsApp & contact CTA', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'Portfolio / case study views', landing: '—', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'Inquiry / consultation form', landing: '—', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'Product catalog & categories', landing: '—', profile: '—', store: '✓', custom: '✓' },
-  { feature: 'Admin dashboard & order management', landing: '—', profile: '—', store: '✓', custom: 'Custom roles' },
-  { feature: 'Custom API integration', landing: '—', profile: '—', store: '✓', custom: 'Unlimited' },
-  { feature: 'SEO & meta setup', landing: 'Basic', profile: 'On-page', store: 'On-page', custom: 'Advanced' },
-  { feature: 'Analytics setup (GA / Plausible)', landing: '—', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'Domain & hosting deployment', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'Performance & speed tuning', landing: '✓', profile: '✓', store: '✓', custom: '✓' },
-  { feature: 'Revision rounds', landing: '1 round', profile: '2 rounds', store: '3 rounds', custom: 'Flexible' },
-  { feature: 'Post-launch bug support', landing: '14 days', profile: '30 days', store: '60 days', custom: 'Dedicated' },
+  { feature: 'Custom UI/UX design', starter: '✓', growth: '✓', custom: 'Full system' },
+  { feature: 'Platform coverage', starter: 'Web or mobile', growth: 'Web / mobile', custom: 'Web, mobile & desktop' },
+  { feature: 'Product scope', starter: '1 page / core flow', growth: 'Multi-page / app', custom: 'End-to-end tailored' },
+  { feature: 'Delivery timeline', starter: '1–2 weeks', growth: '2–4 weeks', custom: 'Agreed scope' },
+  { feature: 'Wireframe & interactive prototype', starter: 'Basic', growth: '✓', custom: 'Full system' },
+  { feature: 'Responsive & cross-device QA', starter: '✓', growth: '✓', custom: '✓' },
+  { feature: 'Contact, WhatsApp & inquiry flow', starter: '✓', growth: '✓', custom: 'Custom workflow' },
+  { feature: 'Catalog, booking, or content views', starter: '—', growth: '✓', custom: '✓' },
+  { feature: 'Admin dashboard & role access', starter: '—', growth: 'Basic', custom: 'Custom roles' },
+  { feature: 'API & third-party integration', starter: '—', growth: 'Standard', custom: 'Unlimited' },
+  { feature: 'Performance & security tuning', starter: '✓', growth: '✓', custom: 'Advanced' },
+  { feature: 'Deployment & store / installer handover', starter: '✓', growth: '✓', custom: '✓' },
+  { feature: 'Revision rounds', starter: '1 round', growth: '2 rounds', custom: 'Flexible' },
+  { feature: 'Post-launch support', starter: '14 days', growth: '30 days', custom: 'Dedicated' },
 ]
 ---
 <Layout title="Pricing">
@@ -155,13 +151,12 @@ const comparison = [
     </p>
 
     <div class="mt-8 overflow-x-auto rounded-2xl border border-[#E8E8E8] bg-white">
-      <table class="w-full min-w-[740px] border-collapse text-left text-sm">
+      <table class="w-full min-w-[640px] border-collapse text-left text-sm">
         <thead class="border-b border-[#E8E8E8] bg-[#EDF2F4]">
           <tr>
             <th class="px-6 py-4 font-bold text-[#171717]">Feature</th>
-            <th class="px-6 py-4 text-center font-bold text-[#171717]">Landing Page</th>
-            <th class="px-6 py-4 text-center font-bold text-[#D90429]">Company Profile</th>
-            <th class="px-6 py-4 text-center font-bold text-[#171717]">Web &amp; Store</th>
+            <th class="px-6 py-4 text-center font-bold text-[#171717]">Starter</th>
+            <th class="px-6 py-4 text-center font-bold text-[#D90429]">Growth</th>
             <th class="px-6 py-4 text-center font-bold text-[#171717]">Custom</th>
           </tr>
         </thead>
@@ -169,14 +164,11 @@ const comparison = [
           {comparison.map((row) => (
             <tr class="hover:bg-[#EDF2F4]/40">
               <td class="px-6 py-4 font-medium text-[#171717]">{row.feature}</td>
-              <td class={`px-6 py-4 text-center ${row.landing === '✓' ? 'font-bold text-[#1F7A50]' : row.landing === '—' ? 'text-[#8D99AE]' : 'text-[#171717]/80'}`}>
-                {row.landing}
+              <td class={`px-6 py-4 text-center ${row.starter === '✓' ? 'font-bold text-[#1F7A50]' : row.starter === '—' ? 'text-[#8D99AE]' : 'text-[#171717]/80'}`}>
+                {row.starter}
               </td>
-              <td class={`px-6 py-4 text-center bg-[#EDF2F4]/30 ${row.profile === '✓' ? 'font-bold text-[#1F7A50]' : row.profile === '—' ? 'text-[#8D99AE]' : 'font-semibold text-[#171717]'}`}>
-                {row.profile}
-              </td>
-              <td class={`px-6 py-4 text-center ${row.store === '✓' ? 'font-bold text-[#1F7A50]' : row.store === '—' ? 'text-[#8D99AE]' : 'font-semibold text-[#171717]'}`}>
-                {row.store}
+              <td class={`px-6 py-4 text-center bg-[#EDF2F4]/30 ${row.growth === '✓' ? 'font-bold text-[#1F7A50]' : row.growth === '—' ? 'text-[#8D99AE]' : 'font-semibold text-[#171717]'}`}>
+                {row.growth}
               </td>
               <td class={`px-6 py-4 text-center ${row.custom === '✓' ? 'font-bold text-[#1F7A50]' : 'font-semibold text-[#D90429]'}`}>
                 {row.custom}
