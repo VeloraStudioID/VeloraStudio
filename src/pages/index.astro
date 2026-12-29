@@ -28,13 +28,46 @@ const landingProjects =
 
 const apiPricing = await fetchPublic<Array<{ name: string; suffix: string; desc: string; featured?: boolean }>>('pricing', [])
 const apiFaqs = await fetchPublic<Array<{ q: string; a: string }>>('faq', [])
-const apiSettings = await fetchPublic<{ hero_title?: string; contact_email?: string; contact_wa?: string }>('settings', {})
+const apiReviews = await fetchPublic<Array<{ name: string; role: string; quote: string }>>('reviews', [])
+const apiSettings = await fetchPublic<{ hero_title?: string; contact_email?: string; contact_wa?: string; location?: string }>('settings', {})
 const apiTeam = await fetchPublic<Array<{ name: string; role: string; photo: string; links?: string }>>('team', [])
 const teamSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const fallbackAvatar = '/brand/avatar-fallback.svg'
 const t0 = apiTeam[0] ?? { name: 'Raka Pratama', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces' }
 const t1 = apiTeam[1] ?? { name: 'Nadia Putri', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces' }
 const t2 = apiTeam[2] ?? { name: 'Arif Wijaya', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces' }
 const t3 = apiTeam[3] ?? { name: 'Sinta Kusuma', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces' }
+
+const defaultReviews = [
+  {
+    text: 'The process was super clear from day one. Our new catering site looks sharp on mobile and inquiries started coming in the very first week.',
+    name: 'Rina Sari',
+    role: 'Founder, Dapur Sari',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces',
+  },
+  {
+    text: 'Patients can finally check doctor schedules without calling the front desk. Fast delivery, clean layout, and zero unnecessary clutter.',
+    name: 'Dr. Hendra Putra',
+    role: 'Director, Klinik Sehat',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
+  },
+  {
+    text: 'They turned our scattered product catalog into an effortless storefront. Communication was quick and every revision landed right on mark.',
+    name: 'Bima Pratama',
+    role: 'Owner, Toko Rumah Kita',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces',
+  },
+]
+
+const liveReviews =
+  apiReviews.length >= 3
+    ? apiReviews.map((r, i) => ({
+        text: r.quote,
+        name: r.name,
+        role: r.role,
+        avatar: defaultReviews[i % defaultReviews.length]?.avatar || fallbackAvatar,
+      }))
+    : defaultReviews
 
 const services = [
   {
@@ -64,7 +97,7 @@ const services = [
   },
 ]
 
-const pricing = [
+const basePricing = [
   {
     name: 'Starter',
     price: 'Starter',
@@ -112,6 +145,19 @@ const pricing = [
     ],
   },
 ]
+
+const pricing = basePricing.map((plan, idx) => {
+  const remote = apiPricing[idx]
+  if (!remote) return plan
+  return {
+    ...plan,
+    name: remote.name || plan.name,
+    price: remote.name || plan.price,
+    suffix: remote.suffix || plan.suffix,
+    desc: remote.desc || plan.desc,
+    featured: typeof remote.featured === 'boolean' ? remote.featured : plan.featured,
+  }
+})
 
 const steps = [
   { num: '01', title: 'Discovery', desc: 'Share your goals, audience, and content.' },
@@ -191,19 +237,19 @@ const steps = [
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
-              <a href={`/team/${teamSlug(t0.name)}`} class="team-cell photo" title={`${t0.name} — View portfolio`}><img src={t0.photo} alt={t0.name} loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t0.name)}`} class="team-cell photo" title={`${t0.name} — View portfolio`}><img src={t0.photo || fallbackAvatar} alt={t0.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty inset"></div>
               <div class="team-cell empty"></div>
 
               <div class="team-cell empty"></div>
-              <a href={`/team/${teamSlug(t1.name)}`} class="team-cell photo" title={`${t1.name} — View portfolio`}><img src={t1.photo} alt={t1.name} loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t1.name)}`} class="team-cell photo" title={`${t1.name} — View portfolio`}><img src={t1.photo || fallbackAvatar} alt={t1.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty"></div>
-              <a href={`/team/${teamSlug(t2.name)}`} class="team-cell photo" title={`${t2.name} — View portfolio`}><img src={t2.photo} alt={t2.name} loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t2.name)}`} class="team-cell photo" title={`${t2.name} — View portfolio`}><img src={t2.photo || fallbackAvatar} alt={t2.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty inset"></div>
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty inset"></div>
-              <a href={`/team/${teamSlug(t3.name)}`} class="team-cell photo" title={`${t3.name} — View portfolio`}><img src={t3.photo} alt={t3.name} loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t3.name)}`} class="team-cell photo" title={`${t3.name} — View portfolio`}><img src={t3.photo || fallbackAvatar} alt={t3.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
             </div>
@@ -562,7 +608,7 @@ const steps = [
       </div>
     </div>
 
-    <div id="reviews-rotator" class="mt-12 grid gap-10 lg:grid-cols-12">
+    <div id="reviews-rotator" data-reviews={JSON.stringify(liveReviews)} class="mt-12 grid gap-10 lg:grid-cols-12">
       <blockquote id="review-featured" class="transition-all duration-500 ease-out lg:col-span-7">
         <span aria-hidden="true" class="font-[family-name:var(--font-display)] text-5xl leading-none text-[#D90429]">“</span>
         <p id="review-featured-text" class="mt-2 font-[family-name:var(--font-display)] text-2xl leading-snug tracking-tight text-[#171717] sm:text-3xl">
@@ -768,28 +814,41 @@ const steps = [
       reveals.forEach((el) => io.observe(el))
     }
 
-    const reviews = [
-      {
-        text: 'The process was super clear from day one. Our new catering site looks sharp on mobile and inquiries started coming in the very first week.',
-        name: 'Rina Sari',
-        role: 'Founder, Dapur Sari',
-        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces',
-      },
-      {
-        text: 'Patients can finally check doctor schedules without calling the front desk. Fast delivery, clean layout, and zero unnecessary clutter.',
-        name: 'Dr. Hendra Putra',
-        role: 'Director, Klinik Sehat',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
-      },
-      {
-        text: 'They turned our scattered product catalog into an effortless storefront. Communication was quick and every revision landed right on mark.',
-        name: 'Bima Pratama',
-        role: 'Owner, Toko Rumah Kita',
-        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces',
-      },
-    ]
-
     const rotator = document.getElementById('reviews-rotator')
+    const parsedReviews = (() => {
+      try {
+        const raw = rotator?.dataset.reviews
+        if (raw) {
+          const data = JSON.parse(raw)
+          if (Array.isArray(data) && data.length >= 3) return data
+        }
+      } catch {}
+      return []
+    })()
+
+    const reviews =
+      parsedReviews.length >= 3
+        ? parsedReviews
+        : [
+            {
+              text: 'The process was super clear from day one. Our new catering site looks sharp on mobile and inquiries started coming in the very first week.',
+              name: 'Rina Sari',
+              role: 'Founder, Dapur Sari',
+              avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces',
+            },
+            {
+              text: 'Patients can finally check doctor schedules without calling the front desk. Fast delivery, clean layout, and zero unnecessary clutter.',
+              name: 'Dr. Hendra Putra',
+              role: 'Director, Klinik Sehat',
+              avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
+            },
+            {
+              text: 'They turned our scattered product catalog into an effortless storefront. Communication was quick and every revision landed right on mark.',
+              name: 'Bima Pratama',
+              role: 'Owner, Toko Rumah Kita',
+              avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces',
+            },
+          ]
     const featuredCard = document.getElementById('review-featured')
     const side1Card = document.getElementById('review-side-1')
     const side2Card = document.getElementById('review-side-2')

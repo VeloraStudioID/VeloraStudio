@@ -9,13 +9,16 @@ export default function OrderForm() {
   const [cerita, setCerita] = useState('')
   const [nama, setNama] = useState('')
   const [wa, setWa] = useState('')
+  const [website, setWebsite] = useState('')
   const [pesan, setPesan] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
   const [sibuk, setSibuk] = useState(false)
 
   async function kirim(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setSibuk(true)
     setPesan('')
+    setErrorMsg('')
 
     const extra = [
       projectType ? `Type: ${projectType}` : '',
@@ -29,20 +32,27 @@ export default function OrderForm() {
       const r = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ paket: 'konsultasi', nama, wa, cerita: fullCerita }),
+        body: JSON.stringify({ paket: 'konsultasi', nama, wa, cerita: fullCerita, website }),
       })
-      if (!r.ok) throw new Error()
-      const data = await r.json()
+      const data = await r.json().catch(() => ({}))
+      if (!r.ok) {
+        throw new Error(data.error || 'Failed to submit your request.')
+      }
       setNama('')
       setWa('')
       setCerita('')
+      setWebsite('')
       setProjectType('')
       setTimeline('')
       setPesan(
         `Request #${data.id} received! We will contact you on WhatsApp shortly for your free consultation.`
       )
-    } catch {
-      setPesan('Failed to submit your request. Please check your entries and try again.')
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : 'Failed to submit your request. Please check your entries and try again.'
+      )
     } finally {
       setSibuk(false)
     }
@@ -161,8 +171,25 @@ export default function OrderForm() {
           />
         </div>
 
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          className="hidden"
+          aria-hidden="true"
+        />
+
+        {errorMsg && (
+          <div role="alert" className="rounded-xl border border-[#D90429]/25 bg-[#D90429]/5 px-4 py-3 text-sm font-medium text-[#D90429]">
+            {errorMsg}
+          </div>
+        )}
+
         {pesan && (
-          <div className="rounded-xl border border-[#E8E8E8] bg-[#EDF2F4] px-4 py-3 text-sm font-medium text-[#171717]">
+          <div role="status" className="rounded-xl border border-[#1F7A50]/25 bg-[#1F7A50]/10 px-4 py-3 text-sm font-medium text-[#1F7A50]">
             {pesan}
           </div>
         )}

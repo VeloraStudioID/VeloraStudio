@@ -1,7 +1,44 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { fetchPublic } from '../lib/cms'
 
+const fallbackFaqs = [
+  { q: 'How long does a project take?', a: 'Typically 1 to 4 weeks depending on scope, content readiness, and feedback speed.' },
+  { q: 'How does payment work?', a: '50% deposit upfront to kick off the project, remaining balance once approved and ready to launch.' },
+  { q: 'Can I request revisions?', a: 'Yes, design review and revision rounds are included in every package before launch.' },
+  { q: 'What if I’m not sure which package I need?', a: 'Start with a Free Consultation and leave your WhatsApp number so we can help you plan.' },
+]
+
+const faqs = await fetchPublic<Array<{ q: string; a: string }>>('faq', fallbackFaqs)
+const settings = await fetchPublic<{ contact_email?: string }>('settings', {})
 ---
 <Layout title="FAQ">
-<h1>Frequently asked questions</h1><details><summary>How long does it take?</summary><p>Around 1 to 4 weeks.</p></details><details><summary>How does payment work?</summary><p>50% deposit upfront, remaining balance upon approval.</p></details>
+  <section class="py-10 md:py-14">
+    <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">FAQ</span>
+    <h1 class="mt-3 max-w-3xl text-4xl tracking-tight text-[#171717] sm:text-6xl">
+      Frequently asked questions
+    </h1>
+    <p class="mt-4 max-w-xl text-base leading-relaxed text-[#171717]/70 sm:text-lg">
+      Still have questions? Reach out at{' '}
+      <a
+        href={`mailto:${settings.contact_email || 'halo@studioanda.com'}`}
+        class="font-semibold text-[#171717] underline underline-offset-4 hover:text-[#D90429]"
+      >
+        {settings.contact_email || 'halo@studioanda.com'}
+      </a>
+      .
+    </p>
+
+    <div class="mt-12 max-w-3xl divide-y divide-[#E8E8E8] border-y border-[#E8E8E8]">
+      {faqs.map((item) => (
+        <details class="group py-6">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#171717] sm:text-lg">
+            <span>{item.q}</span>
+            <span aria-hidden="true" class="text-[#171717]/45 transition-transform duration-300 group-open:rotate-180">↓</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-[#171717]/70 sm:text-base">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
 </Layout>

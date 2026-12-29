@@ -1,20 +1,65 @@
 ---
-export const prerender = true
 import Layout from '../../layouts/Layout.astro'
-import { PROJECTS } from '../../data/projects'
+import { PROJECTS, type Project } from '../../data/projects'
+import { fetchPublic } from '../../lib/cms'
 
-export function getStaticPaths() {
-  return PROJECTS.map((project, index) => ({
-    params: { slug: project.slug },
-    props: {
-      project,
-      prevProject: PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length],
-      nextProject: PROJECTS[(index + 1) % PROJECTS.length],
-    },
-  }))
+const slug = Astro.params.slug ?? ''
+const toSlug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+type ApiProject = { id: number; title: string; tags: string; summary: string; image: string; featured?: boolean }
+const apiProjects = await fetchPublic<ApiProject[]>('projects', [])
+
+const allProjects: Project[] =
+  apiProjects.length > 0
+    ? apiProjects.map((p) => {
+        const s = toSlug(p.title)
+        const base = PROJECTS.find((item) => item.slug === s)
+        if (base) {
+          return {
+            ...base,
+            title: p.title,
+            tags: p.tags ? p.tags.split(',').map((t) => t.trim()).filter(Boolean) : base.tags,
+            summary: p.summary || base.summary,
+            image: p.image || base.image,
+          }
+        }
+        return {
+          slug: s,
+          title: p.title,
+          tags: p.tags ? p.tags.split(',').map((t) => t.trim()).filter(Boolean) : ['Project'],
+          summary: p.summary || 'Custom digital product crafted by Velora Studio.',
+          description: p.summary || 'Custom digital product crafted by Velora Studio.',
+          background: 'Built around clarity, performance, and practical business outcomes.',
+          client: p.title,
+          industry: 'Digital Product',
+          duration: '2–4 weeks',
+          year: '2026',
+          tone: 'bg-[#EDF2F4] text-[#171717]',
+          url: '/contact',
+          image: p.image || '/brand/avatar-fallback.svg',
+          results: [
+            { value: 'Fast', label: 'Optimized load speed and smooth UX' },
+            { value: 'Responsive', label: 'Tailored across desktop and mobile' },
+            { value: 'Scalable', label: 'Clean architecture ready to grow' },
+            { value: 'Handover', label: 'Launch support and documentation' },
+          ],
+          quote: {
+            text: 'Clean design, clear communication, and delivered smoothly from concept to launch.',
+            author: p.title,
+            title: 'Velora Studio Client',
+          },
+        }
+      })
+    : PROJECTS
+
+const idx = allProjects.findIndex((p) => p.slug === slug)
+if (idx === -1) {
+  return new Response(null, { status: 404 })
 }
-
-const { project, prevProject, nextProject } = Astro.props
+const project = allProjects[idx]
+const prevProject = allProjects[(idx - 1 + allProjects.length) % allProjects.length]
+const nextProject = allProjects[(idx + 1) % allProjects.length]
 ---
 <Layout title={project.title}>
   <section data-theme="dark" class="full-bleed relative -mt-24 flex min-h-[420px] items-end overflow-hidden bg-[#0a0a0a] pt-36 pb-14 text-white sm:min-h-[480px]">
@@ -87,7 +132,7 @@ const { project, prevProject, nextProject } = Astro.props
       <div class="flex aspect-[4/3] flex-col justify-between rounded-2xl border border-[#E8E8E8] bg-white p-6">
         <span class="text-xs font-semibold uppercase tracking-wider text-[#171717]/50">Typography</span>
         <div class="font-[family-name:var(--font-display)] text-5xl text-[#171717]">Aa</div>
-        <span class="text-xs text-[#171717]/60">Young Serif · Manrope</span>
+        <span class="text-xs text-[#171717]/60">Schibsted Grotesk · Manrope</span>
       </div>
       <div class="flex aspect-[4/3] flex-col justify-between rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4] p-6">
         <span class="text-xs font-semibold uppercase tracking-wider text-[#171717]/50">Color System</span>

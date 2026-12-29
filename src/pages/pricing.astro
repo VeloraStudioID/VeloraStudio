@@ -1,7 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { fetchPublic } from '../lib/cms'
 
-const plans = [
+const apiPricing = await fetchPublic<Array<{ name: string; suffix: string; desc: string; featured?: boolean }>>('pricing', [])
+
+const basePlans = [
   {
     name: 'Starter',
     price: 'Starter',
@@ -49,6 +52,19 @@ const plans = [
     ],
   },
 ]
+
+const plans = basePlans.map((plan, idx) => {
+  const remote = apiPricing[idx]
+  if (!remote) return plan
+  return {
+    ...plan,
+    name: remote.name || plan.name,
+    price: remote.name || plan.price,
+    suffix: remote.suffix || plan.suffix,
+    desc: remote.desc || plan.desc,
+    featured: typeof remote.featured === 'boolean' ? remote.featured : plan.featured,
+  }
+})
 
 const comparison = [
   { feature: 'Custom UI/UX design', starter: '✓', growth: '✓', custom: 'Full system' },

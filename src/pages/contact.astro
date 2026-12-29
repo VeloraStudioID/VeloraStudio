@@ -1,5 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { fetchPublic } from '../lib/cms'
+
+const settings = await fetchPublic<{ contact_email?: string; contact_wa?: string; location?: string }>('settings', {})
+const contactEmail = settings.contact_email || 'halo@studioanda.com'
+const contactWa = settings.contact_wa || '+62 812-0000-0000'
+const waDigits = contactWa.replace(/\D/g, '').replace(/^0/, '62')
+const studioLocation = settings.location || 'Sidoarjo, East Java, Indonesia'
 ---
 <Layout title="Contact">
   <section class="py-10 md:py-14">
@@ -44,10 +51,10 @@ import Layout from '../layouts/Layout.astro'
         </h2>
         <p class="mt-1.5 text-base text-[#171717]/55">Send us an email</p>
         <a
-          href="mailto:halo@studioanda.com"
+          href={`mailto:${contactEmail}`}
           class="mt-6 inline-block text-base font-semibold text-[#171717] underline decoration-2 underline-offset-4 transition-colors hover:text-[#D90429]"
         >
-          halo@studioanda.com
+          {contactEmail}
         </a>
       </div>
 
@@ -63,18 +70,18 @@ import Layout from '../layouts/Layout.astro'
         </h2>
         <p class="mt-1.5 text-base text-[#171717]/55">Send us a WhatsApp message</p>
         <a
-          href="https://wa.me/6281200000000"
+          href={`https://wa.me/${waDigits}`}
           target="_blank"
           rel="noopener noreferrer"
           class="mt-6 inline-block text-base font-semibold text-[#171717] underline decoration-2 underline-offset-4 transition-colors hover:text-[#D90429]"
         >
-          +62 812-0000-0000
+          {contactWa}
         </a>
       </div>
     </div>
 
     <p class="mt-14 border-t border-[#E8E8E8] pt-6 text-sm text-[#171717]/55">
-      Velora Studio · Sidoarjo, East Java, Indonesia — Available for remote projects worldwide.
+      Velora Studio · {studioLocation} — Available for remote projects worldwide.
     </p>
   </section>
 </Layout>
