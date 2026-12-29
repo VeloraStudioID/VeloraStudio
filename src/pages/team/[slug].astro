@@ -1,17 +1,54 @@
 ---
-export const prerender = true
 import Layout from '../../layouts/Layout.astro'
-import { TEAM } from '../../data/team'
+import { TEAM, type TeamMember } from '../../data/team'
+import { fetchPublic } from '../../lib/cms'
 
-export function getStaticPaths() {
-  return TEAM.map((member) => ({
-    params: { slug: member.slug },
-    props: { member },
-  }))
+const slug = Astro.params.slug ?? ''
+const toSlug = (name: string) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const parseLinks = (raw?: string) => {
+  if (!raw) return []
+  return raw
+    .split(/[|,]/)
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((entry) => {
+      const idx = entry.indexOf(':')
+      if (idx > 0 && !entry.startsWith('http')) {
+        const label = entry.slice(0, idx).trim()
+        const url = entry.slice(idx + 1).trim()
+        const href = url.startsWith('http') ? url : `https://${url}`
+        return { label, handle: url, url: href }
+      }
+      const href = entry.startsWith('http') ? entry : `https://${entry}`
+      return { label: entry, handle: entry, url: href }
+    })
 }
 
-const { member } = Astro.props
-const others = TEAM.filter((m) => m.slug !== member.slug)
+const apiTeam = await fetchPublic<Array<{ name: string; role: string; photo: string; links?: string }>>('team', [])
+const allMembers: TeamMember[] =
+  apiTeam.length > 0
+    ? apiTeam.map((m) => {
+        const s = toSlug(m.name)
+        const fallback = TEAM.find((t) => t.slug === s)
+        return {
+          slug: s,
+          name: m.name,
+          role: m.role,
+          photo: m.photo || fallback?.photo || '',
+          bio: fallback?.bio || `${m.name} is part of the Velora Studio team focusing on ${m.role}.`,
+          skills: fallback?.skills || [m.role],
+          links: m.links ? parseLinks(m.links) : fallback?.links || [],
+        }
+      })
+    : TEAM
+
+const member = allMembers.find((m) => m.slug === slug)
+if (!member) {
+  return Astro.redirect('/about')
+}
+const others = allMembers.filter((m) => m.slug !== member.slug)
 ---
 <Layout title={member.name}>
   <section class="py-8 md:py-12">
