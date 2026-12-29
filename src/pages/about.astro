@@ -41,9 +41,10 @@ const teamList =
         >
           <div class="aspect-[4/5] w-full overflow-hidden rounded-lg border border-[#E8E8E8] bg-[#EDF2F4]">
             <img
-              src={member.photo}
+              src={member.photo || '/brand/avatar-fallback.svg'}
               alt={member.name}
               loading="lazy"
+              onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
               class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
             />
           </div>

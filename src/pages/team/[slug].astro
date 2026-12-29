@@ -36,7 +36,7 @@ const allMembers: TeamMember[] =
           slug: s,
           name: m.name,
           role: m.role,
-          photo: m.photo || fallback?.photo || '',
+          photo: m.photo || fallback?.photo || '/brand/avatar-fallback.svg',
           bio: fallback?.bio || `${m.name} is part of the Velora Studio team focusing on ${m.role}.`,
           skills: fallback?.skills || [m.role],
           links: m.links ? parseLinks(m.links) : fallback?.links || [],
@@ -64,8 +64,9 @@ const others = allMembers.filter((m) => m.slug !== member.slug)
       <div class="md:col-span-5">
         <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-white shadow-sm">
           <img
-            src={member.photo}
+            src={member.photo || '/brand/avatar-fallback.svg'}
             alt={member.name}
+            onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
             class="h-full w-full object-cover object-top"
           />
         </div>
