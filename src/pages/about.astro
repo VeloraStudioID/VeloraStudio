@@ -15,7 +15,7 @@ const team = [
       A small studio focused on clarity and craft.
     </h1>
     <p class="mt-5 text-lg leading-relaxed text-[#171717]/75">
-      Velora Studio helps growing businesses turn ideas into fast, clean, and trustworthy websites. We handle content, design, and launch so you can stay focused on running your business.
+      Velora Studio helps growing businesses turn ideas into fast, clean, and reliable digital products across web, mobile, and desktop. We handle strategy, design, and build so you can stay focused on running your business.
     </p>
   </section>
 
@@ -46,12 +46,19 @@ const team = [
   </section>
 
   <section class="border-t border-[#E8E8E8] py-14">
-    <h2 class="text-3xl tracking-tight text-[#171717]">How we work</h2>
-    <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      {['Share your needs', 'Agree on scope', 'Pay deposit', 'Review design', 'Final payment & launch'].map((step, i) => (
-        <li class="rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4] p-5">
-          <span class="text-xs font-bold text-[#D90429]">0{i + 1}</span>
-          <div class="mt-2 font-bold text-[#171717]">{step}</div>
+    <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">Our Workflow</span>
+    <h2 class="mt-2 text-3xl tracking-tight text-[#171717] sm:text-4xl">How we work</h2>
+    <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        { num: '01', title: 'Discovery', desc: 'Share your goals, audience, and product requirements.' },
+        { num: '02', title: 'Proposal', desc: 'Agree on scope, timeline, and custom estimate.' },
+        { num: '03', title: 'Design & Build', desc: 'Review drafts, iterate quickly, and build across platforms.' },
+        { num: '04', title: 'Launch', desc: 'Final approval, handover, and go live smoothly.' },
+      ].map((step) => (
+        <li class="border-t border-[#E8E8E8] pt-5">
+          <span class="text-xs font-bold text-[#D90429]">{step.num}</span>
+          <h3 class="mt-2 font-sans text-lg font-bold text-[#171717]">{step.title}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#171717]/65">{step.desc}</p>
         </li>
       ))}
     </ol>
