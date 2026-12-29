@@ -93,7 +93,7 @@
 
 .header-cta.is-slot-open {
   max-width: 240px;
-  padding: 12px 24px;
+  padding: 9px 20px;
   margin-left: 0;
   visibility: visible;
   opacity: 0;
@@ -102,7 +102,7 @@
 
 .header-cta.is-visible {
   max-width: 240px;
-  padding: 12px 24px;
+  padding: 9px 20px;
   margin-left: 0;
   opacity: 1;
   visibility: visible;

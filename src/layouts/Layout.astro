@@ -3,6 +3,7 @@ import '../styles/global.css'
 
 const { title } = Astro.props
 const menu = [
+  ['/', 'Home', ''],
   ['/about', 'Studio', ''],
   ['/services', 'Services', 'services'],
   ['/pricing', 'Subscription', ''],
@@ -28,23 +29,48 @@ const megaServices = [
   </head>
   <body class="bg-white text-[#171717] antialiased">
     <header id="site-header" class="site-header">
-      <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
-        <a href="/" class="flex items-center gap-2 font-extrabold tracking-tight no-underline">
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="flex shrink-0 items-center gap-2 whitespace-nowrap font-extrabold tracking-tight no-underline">
           <img src="/brand/velora-warna-bg-putih.svg" alt="Velora Studio" width="28" height="28" class="rounded-md" />
           <span>Velora Studio</span>
         </a>
-        <nav class="flex flex-wrap items-center gap-6 text-[15px] font-semibold">
+        <nav class="hidden items-center gap-5 whitespace-nowrap text-[15px] font-semibold md:flex lg:gap-6">
           {menu.map(([h, t, key]) => (
             <a href={h} data-mega={key || undefined} class="no-underline hover:underline underline-offset-4">{t}</a>
           ))}
           <a
             id="header-cta"
-            href="/order"
-            class="header-cta btn-cta-pulse rounded-full bg-[#D90429] text-[15px] font-bold text-white no-underline hover:bg-[#171717]"
+            href="/contact"
+            class="header-cta rounded-full bg-[#D90429] text-[14px] font-bold text-white no-underline hover:bg-[#171717]"
           >
             Start your project →
           </a>
         </nav>
+        <button
+          type="button"
+          id="nav-toggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-current/20 md:hidden"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden border-t border-current/10 px-5 pb-5 pt-3 md:hidden">
+        <div class="flex flex-col gap-3 text-base font-semibold">
+          {menu.map(([h, t]) => (
+            <a href={h} class="py-1 no-underline hover:underline underline-offset-4">{t}</a>
+          ))}
+          <a
+            href="/contact"
+            class="mt-2 inline-flex items-center justify-center rounded-full bg-[#D90429] px-5 py-3 text-sm font-bold text-white no-underline"
+          >
+            Start your project →
+          </a>
+        </div>
       </div>
 
       <div id="mega-panel" class="mega-panel">
@@ -233,6 +259,13 @@ const megaServices = [
         link.addEventListener('mouseenter', closeMega)
       })
       header?.addEventListener('mouseleave', closeMega)
+
+      const navToggle = document.getElementById('nav-toggle')
+      const mobileMenu = document.getElementById('mobile-menu')
+      navToggle?.addEventListener('click', () => {
+        const isHidden = mobileMenu?.classList.toggle('hidden')
+        navToggle.setAttribute('aria-expanded', String(!isHidden))
+      })
     </script>
   </body>
 </html>

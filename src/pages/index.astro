@@ -1,7 +1,34 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { PROJECTS } from '../data/projects'
+import { fetchPublic } from '../lib/cms'
 import TextLoop from '../components/TextLoop'
+
+type ApiProject = {
+  id: number
+  title: string
+  tags: string
+  summary: string
+  image: string
+  featured?: boolean
+}
+
+const rawProjects = await fetchPublic<ApiProject[]>('projects', [])
+const featuredApi = rawProjects.filter((p) => p.featured).slice(0, 6)
+const landingProjects =
+  featuredApi.length > 0
+    ? featuredApi.map((p) => ({
+        slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        title: p.title,
+        tags: p.tags.split(',').map((t) => t.trim()).filter(Boolean),
+        summary: p.summary,
+        image: p.image,
+      }))
+    : PROJECTS
+
+const apiPricing = await fetchPublic<Array<{ name: string; suffix: string; desc: string; featured?: boolean }>>('pricing', [])
+const apiFaqs = await fetchPublic<Array<{ q: string; a: string }>>('faq', [])
+const apiSettings = await fetchPublic<{ hero_title?: string; contact_email?: string; contact_wa?: string }>('settings', {})
 
 const services = [
   {
@@ -158,19 +185,19 @@ const steps = [
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
-              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces" alt="Raka Pratama" loading="lazy" /></div>
+              <a href="/team/raka-pratama" class="team-cell photo" title="Raka Pratama — View portfolio"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces" alt="Raka Pratama" loading="lazy" /></a>
               <div class="team-cell empty inset"></div>
               <div class="team-cell empty"></div>
 
               <div class="team-cell empty"></div>
-              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces" alt="Nadia Putri" loading="lazy" /></div>
+              <a href="/team/nadia-putri" class="team-cell photo" title="Nadia Putri — View portfolio"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces" alt="Nadia Putri" loading="lazy" /></a>
               <div class="team-cell empty"></div>
-              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces" alt="Arif Wijaya" loading="lazy" /></div>
+              <a href="/team/arif-wijaya" class="team-cell photo" title="Arif Wijaya — View portfolio"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces" alt="Arif Wijaya" loading="lazy" /></a>
               <div class="team-cell empty inset"></div>
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty inset"></div>
-              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces" alt="Sinta Kusuma" loading="lazy" /></div>
+              <a href="/team/sinta-kusuma" class="team-cell photo" title="Sinta Kusuma — View portfolio"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces" alt="Sinta Kusuma" loading="lazy" /></a>
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
             </div>
@@ -258,7 +285,7 @@ const steps = [
       </div>
 
       <div class="grid gap-4 md:grid-cols-12">
-        {PROJECTS.map((project, i) => {
+        {landingProjects.map((project, i) => {
           const spanClass =
             i === 0
               ? 'md:col-span-7'
@@ -600,8 +627,8 @@ const steps = [
         </h2>
         <p class="mt-4 text-sm text-[#171717]/70">
           Have more doubts? Reach out to us at{' '}
-          <a href="mailto:halo@studioanda.com" class="font-semibold text-[#171717] underline underline-offset-4 hover:text-[#D90429]">
-            halo@studioanda.com
+          <a href={`mailto:${apiSettings.contact_email || 'halo@studioanda.com'}`} class="font-semibold text-[#171717] underline underline-offset-4 hover:text-[#D90429]">
+            {apiSettings.contact_email || 'halo@studioanda.com'}
           </a>
         </p>
 
@@ -628,7 +655,7 @@ const steps = [
       </div>
 
       <div class="divide-y divide-[#8D99AE]/30 border-b border-[#8D99AE]/30 lg:col-span-7">
-        {[
+        {(apiFaqs.length > 0 ? apiFaqs : [
           {
             q: 'How long does a project take?',
             a: 'Typically 1 to 4 weeks depending on scope, content readiness, and feedback speed.',
@@ -645,7 +672,7 @@ const steps = [
             q: 'What if I’m not sure which package I need?',
             a: 'No problem at all — choose Free Consultation on our order page and leave your WhatsApp number so we can help you plan.',
           },
-        ].map((item) => (
+        ]).map((item) => (
           <div class="faq-item py-6 first:pt-0">
             <button
               type="button"

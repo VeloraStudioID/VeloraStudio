@@ -1,12 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
-
-const team = [
-  { name: 'Raka Pratama', role: 'Founder & Creative Lead', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=750&fit=crop&crop=faces' },
-  { name: 'Nadia Putri', role: 'Operations & Strategy', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&h=750&fit=crop&crop=faces' },
-  { name: 'Arif Wijaya', role: 'Lead Developer', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=750&fit=crop&crop=faces' },
-  { name: 'Sinta Kusuma', role: 'UI/UX Lead', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&h=750&fit=crop&crop=faces' },
-]
+import { TEAM } from '../data/team'
 ---
 <Layout title="About">
   <section class="max-w-3xl py-6">
@@ -28,8 +22,11 @@ const team = [
     </div>
 
     <div class="group/grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {team.map((member) => (
-        <article class="group transition-all duration-300 group-hover/grid:opacity-55 group-hover/grid:grayscale group-hover/grid:blur-[2px] hover:!opacity-100 hover:!grayscale-0 hover:!blur-none">
+      {TEAM.map((member) => (
+        <a
+          href={`/team/${member.slug}`}
+          class="group block no-underline transition-all duration-300 group-hover/grid:opacity-55 group-hover/grid:grayscale group-hover/grid:blur-[2px] hover:!opacity-100 hover:!grayscale-0 hover:!blur-none"
+        >
           <div class="aspect-[4/5] w-full overflow-hidden rounded-lg border border-[#E8E8E8] bg-[#EDF2F4]">
             <img
               src={member.photo}
@@ -38,9 +35,9 @@ const team = [
               class="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
             />
           </div>
-          <h3 class="mt-4 font-sans text-lg font-bold text-[#171717]">{member.name}</h3>
+          <h3 class="mt-4 font-sans text-lg font-bold text-[#171717] transition-colors group-hover:text-[#D90429]">{member.name}</h3>
           <p class="text-sm text-[#171717]/60">{member.role}</p>
-        </article>
+        </a>
       ))}
     </div>
   </section>
