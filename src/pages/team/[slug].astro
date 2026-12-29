@@ -26,19 +26,21 @@ const parseLinks = (raw?: string) => {
     })
 }
 
-const apiTeam = await fetchPublic<Array<{ name: string; role: string; photo: string; links?: string }>>('team', [])
+const apiTeam = await fetchPublic<
+  Array<{ name: string; slug?: string; role: string; photo: string; links?: string; bio?: string; skills?: string[] }>
+>('team', [])
 const allMembers: TeamMember[] =
   apiTeam.length > 0
     ? apiTeam.map((m) => {
-        const s = toSlug(m.name)
+        const s = m.slug?.trim() || toSlug(m.name)
         const fallback = TEAM.find((t) => t.slug === s)
         return {
           slug: s,
           name: m.name,
           role: m.role,
           photo: m.photo || fallback?.photo || '/brand/avatar-fallback.svg',
-          bio: fallback?.bio || `${m.name} is part of the Velora Studio team focusing on ${m.role}.`,
-          skills: fallback?.skills || [m.role],
+          bio: m.bio?.trim() || fallback?.bio || `${m.name} is part of the Velora Studio team focusing on ${m.role}.`,
+          skills: Array.isArray(m.skills) && m.skills.length > 0 ? m.skills : fallback?.skills || [m.role],
           links: m.links ? parseLinks(m.links) : fallback?.links || [],
         }
       })

@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { fetchPublic } from '../lib/cms'
 
-const categories = [
+const fallbackCategories = [
   {
     index: '01',
     title: 'Web Development',
@@ -40,12 +41,42 @@ const categories = [
   },
 ]
 
-const faqs = [
+const fallbackFaqs = [
   { q: 'How long does it take to get started?', a: 'We typically start within 3–5 business days after the consultation once scope, timeline, and deposit are confirmed.' },
   { q: 'Do you offer fixed-price packages?', a: 'Yes. Clear fixed-price packages work best for defined scopes, and we provide custom quotes for larger projects.' },
   { q: 'Will I own the final design files and code?', a: 'Yes. Once the project is completed and final payment is made, full ownership transfers to you.' },
   { q: 'What if I’m not sure which service I need?', a: 'Choose Free Consultation on our order page and leave your WhatsApp number — we will help you plan.' },
 ]
+
+const apiServices = await fetchPublic<Array<{ code: string; title: string; items: string[] }>>('services', [])
+const categories =
+  apiServices.length > 0
+    ? apiServices.map((grp, idx) => {
+        const base = fallbackCategories[idx] ?? fallbackCategories[0]
+        const baseItems = base.items
+        return {
+          index: grp.code,
+          title: grp.title,
+          desc: base.desc,
+          items: grp.items.map((name) => {
+            const matched = baseItems.find((x) => x.name.toLowerCase() === name.toLowerCase())
+            return (
+              matched ?? {
+                name,
+                desc: `Custom ${name.toLowerCase()} designed and built by Velora Studio.`,
+                includes: 'UI/UX · Development · QA · Handover',
+                link: '/order',
+                linkLabel: 'Request quote',
+              }
+            )
+          }),
+        }
+      })
+    : fallbackCategories
+
+const apiFaqs = await fetchPublic<Array<{ q: string; a: string; category?: string }>>('faq', [])
+const serviceFaqs = apiFaqs.filter((f) => f.category === 'services')
+const faqs = serviceFaqs.length > 0 ? serviceFaqs : apiFaqs.length > 0 ? apiFaqs : fallbackFaqs
 ---
 <Layout title="Services">
   <section class="py-10 md:py-14">

@@ -7,21 +7,62 @@ const slug = Astro.params.slug ?? ''
 const toSlug = (title: string) =>
   title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-type ApiProject = { id: number; title: string; tags: string; summary: string; image: string; featured?: boolean }
+type ApiProject = {
+  id: number
+  title: string
+  slug?: string
+  tags: string
+  summary: string
+  image: string
+  featured?: boolean
+  status?: string
+  client?: string
+  industry?: string
+  year?: string
+  duration?: string
+  overview?: string
+  challenge?: string
+  solution?: string
+  results?: string
+}
+
+const parseResults = (raw?: string) => {
+  if (!raw?.trim()) return null
+  const lines = raw
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      const idx = l.indexOf('|')
+      if (idx === -1) return { value: l, label: '' }
+      return { value: l.slice(0, idx).trim(), label: l.slice(idx + 1).trim() }
+    })
+  return lines.length > 0 ? lines : null
+}
+
 const apiProjects = await fetchPublic<ApiProject[]>('projects', [])
 
 const allProjects: Project[] =
   apiProjects.length > 0
     ? apiProjects.map((p) => {
-        const s = toSlug(p.title)
+        const s = p.slug?.trim() || toSlug(p.title)
         const base = PROJECTS.find((item) => item.slug === s)
+        const customResults = parseResults(p.results)
         if (base) {
           return {
             ...base,
+            slug: s,
             title: p.title,
             tags: p.tags ? p.tags.split(',').map((t) => t.trim()).filter(Boolean) : base.tags,
             summary: p.summary || base.summary,
             image: p.image || base.image,
+            client: p.client || base.client,
+            industry: p.industry || base.industry,
+            duration: p.duration || base.duration,
+            year: p.year || base.year,
+            description: p.overview || base.description,
+            background: p.challenge || base.background,
+            results: customResults || base.results,
           }
         }
         return {
@@ -29,16 +70,16 @@ const allProjects: Project[] =
           title: p.title,
           tags: p.tags ? p.tags.split(',').map((t) => t.trim()).filter(Boolean) : ['Project'],
           summary: p.summary || 'Custom digital product crafted by Velora Studio.',
-          description: p.summary || 'Custom digital product crafted by Velora Studio.',
-          background: 'Built around clarity, performance, and practical business outcomes.',
-          client: p.title,
-          industry: 'Digital Product',
-          duration: '2–4 weeks',
-          year: '2026',
+          description: p.overview || p.summary || 'Custom digital product crafted by Velora Studio.',
+          background: p.challenge || 'Built around clarity, performance, and practical business outcomes.',
+          client: p.client || p.title,
+          industry: p.industry || 'Digital Product',
+          duration: p.duration || '2–4 weeks',
+          year: p.year || '2026',
           tone: 'bg-[#EDF2F4] text-[#171717]',
           url: '/contact',
           image: p.image || '/brand/avatar-fallback.svg',
-          results: [
+          results: customResults || [
             { value: 'Fast', label: 'Optimized load speed and smooth UX' },
             { value: 'Responsive', label: 'Tailored across desktop and mobile' },
             { value: 'Scalable', label: 'Clean architecture ready to grow' },
@@ -46,7 +87,7 @@ const allProjects: Project[] =
           ],
           quote: {
             text: 'Clean design, clear communication, and delivered smoothly from concept to launch.',
-            author: p.title,
+            author: p.client || p.title,
             title: 'Velora Studio Client',
           },
         }

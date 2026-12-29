@@ -32,7 +32,15 @@ export default function OrderForm() {
       const r = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ paket: 'konsultasi', nama, wa, cerita: fullCerita, website }),
+        body: JSON.stringify({
+          paket: 'konsultasi',
+          nama,
+          wa,
+          cerita: fullCerita,
+          project_type: projectType || 'Free Consultation',
+          timeline: timeline || '',
+          website,
+        }),
       })
       const data = await r.json().catch(() => ({}))
       if (!r.ok) {

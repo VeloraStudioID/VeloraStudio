@@ -7,6 +7,7 @@ import TextLoop from '../components/TextLoop'
 type ApiProject = {
   id: number
   title: string
+  slug?: string
   tags: string
   summary: string
   image: string
@@ -18,7 +19,7 @@ const featuredApi = rawProjects.filter((p) => p.featured).slice(0, 6)
 const landingProjects =
   featuredApi.length > 0
     ? featuredApi.map((p) => ({
-        slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        slug: p.slug?.trim() || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
         title: p.title,
         tags: p.tags.split(',').map((t) => t.trim()).filter(Boolean),
         summary: p.summary,
@@ -27,11 +28,12 @@ const landingProjects =
     : PROJECTS
 
 const apiPricing = await fetchPublic<Array<{ name: string; suffix: string; desc: string; featured?: boolean }>>('pricing', [])
-const apiFaqs = await fetchPublic<Array<{ q: string; a: string }>>('faq', [])
-const apiReviews = await fetchPublic<Array<{ name: string; role: string; quote: string }>>('reviews', [])
+const apiFaqs = await fetchPublic<Array<{ q: string; a: string; category?: string }>>('faq', [])
+const generalFaqs = apiFaqs.filter((f) => !f.category || f.category === 'general')
+const apiReviews = await fetchPublic<Array<{ name: string; role: string; quote: string; avatar?: string; featured?: boolean }>>('reviews', [])
 const apiSettings = await fetchPublic<{ hero_title?: string; contact_email?: string; contact_wa?: string; location?: string }>('settings', {})
-const apiTeam = await fetchPublic<Array<{ name: string; role: string; photo: string; links?: string }>>('team', [])
-const teamSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const apiTeam = await fetchPublic<Array<{ name: string; slug?: string; role: string; photo: string; links?: string }>>('team', [])
+const teamSlug = (m: { name: string; slug?: string }) => m.slug?.trim() || m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const fallbackAvatar = '/brand/avatar-fallback.svg'
 const t0 = apiTeam[0] ?? { name: 'Raka Pratama', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces' }
 const t1 = apiTeam[1] ?? { name: 'Nadia Putri', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces' }
@@ -65,9 +67,17 @@ const liveReviews =
         text: r.quote,
         name: r.name,
         role: r.role,
-        avatar: defaultReviews[i % defaultReviews.length]?.avatar || fallbackAvatar,
+        avatar: r.avatar?.trim() || defaultReviews[i % defaultReviews.length]?.avatar || fallbackAvatar,
       }))
     : defaultReviews
+
+const bentoQuote =
+  apiReviews.find((r) => r.featured) ??
+  apiReviews[0] ?? {
+    quote: 'Everything felt intentional — from the visual layout to the final build. Fast communication and zero unnecessary complexity.',
+    name: 'Rina Sari',
+    role: 'Founder, Dapur Sari',
+  }
 
 const services = [
   {
@@ -237,19 +247,19 @@ const steps = [
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
-              <a href={`/team/${teamSlug(t0.name)}`} class="team-cell photo" title={`${t0.name} — View portfolio`}><img src={t0.photo || fallbackAvatar} alt={t0.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
+              <a href={`/team/${teamSlug(t0)}`} class="team-cell photo" title={`${t0.name} — View portfolio`}><img src={t0.photo || fallbackAvatar} alt={t0.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty inset"></div>
               <div class="team-cell empty"></div>
 
               <div class="team-cell empty"></div>
-              <a href={`/team/${teamSlug(t1.name)}`} class="team-cell photo" title={`${t1.name} — View portfolio`}><img src={t1.photo || fallbackAvatar} alt={t1.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
+              <a href={`/team/${teamSlug(t1)}`} class="team-cell photo" title={`${t1.name} — View portfolio`}><img src={t1.photo || fallbackAvatar} alt={t1.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty"></div>
-              <a href={`/team/${teamSlug(t2.name)}`} class="team-cell photo" title={`${t2.name} — View portfolio`}><img src={t2.photo || fallbackAvatar} alt={t2.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
+              <a href={`/team/${teamSlug(t2)}`} class="team-cell photo" title={`${t2.name} — View portfolio`}><img src={t2.photo || fallbackAvatar} alt={t2.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty inset"></div>
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty inset"></div>
-              <a href={`/team/${teamSlug(t3.name)}`} class="team-cell photo" title={`${t3.name} — View portfolio`}><img src={t3.photo || fallbackAvatar} alt={t3.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
+              <a href={`/team/${teamSlug(t3)}`} class="team-cell photo" title={`${t3.name} — View portfolio`}><img src={t3.photo || fallbackAvatar} alt={t3.name} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" /></a>
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
             </div>
@@ -291,9 +301,9 @@ const steps = [
         <div class="bento-box bento-quote">
           <p class="text-xs font-extrabold uppercase tracking-wider text-[#D90429]">Velora Studio</p>
           <blockquote class="mt-3 text-[13px] leading-relaxed text-[#171717]/70">
-            “Everything felt intentional — from the visual layout to the final build. Fast communication and zero unnecessary complexity.”
+            “{bentoQuote.quote}”
           </blockquote>
-          <p class="mt-4 text-xs text-[#171717]/60"><b class="font-semibold text-[#171717]">— Rina Sari</b> Founder, Dapur Sari</p>
+          <p class="mt-4 text-xs text-[#171717]/60"><b class="font-semibold text-[#171717]">— {bentoQuote.name}</b> {bentoQuote.role}</p>
         </div>
 
         <div class="bento-box bento-tech">
@@ -707,7 +717,7 @@ const steps = [
       </div>
 
       <div class="divide-y divide-[#8D99AE]/30 border-b border-[#8D99AE]/30 lg:col-span-7">
-        {(apiFaqs.length > 0 ? apiFaqs : [
+        {(generalFaqs.length > 0 ? generalFaqs : apiFaqs.length > 0 ? apiFaqs : [
           {
             q: 'How long does a project take?',
             a: 'Typically 1 to 4 weeks depending on scope, content readiness, and feedback speed.',

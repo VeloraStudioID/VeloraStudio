@@ -3,11 +3,11 @@ import Layout from '../layouts/Layout.astro'
 import { TEAM } from '../data/team'
 import { fetchPublic } from '../lib/cms'
 
-const apiTeam = await fetchPublic<Array<{ name: string; role: string; photo: string; links?: string }>>('team', [])
+const apiTeam = await fetchPublic<Array<{ name: string; slug?: string; role: string; photo: string; links?: string }>>('team', [])
 const teamList =
   apiTeam.length > 0
     ? apiTeam.map((m) => ({
-        slug: m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        slug: m.slug?.trim() || m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
         name: m.name,
         role: m.role,
         photo: m.photo,
