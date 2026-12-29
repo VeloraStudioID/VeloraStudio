@@ -7,73 +7,73 @@ const services = [
   {
     name: 'Landing Pages',
     desc: 'High-converting single-page sites designed, built, and ready to launch fast.',
-    price: 'From Rp2,000,000',
+    ctaLabel: 'Request quote',
     icon: 'landing',
   },
   {
     name: 'Web Apps & Dashboards',
     desc: 'Custom internal tools, SaaS interfaces, and portals built with modern stacks.',
-    price: 'From Rp8,000,000',
+    ctaLabel: 'Request quote',
     badge: 'Most Popular',
     icon: 'webapp',
   },
   {
     name: 'Mobile Apps',
     desc: 'Clean iOS and Android experiences focused on speed and everyday usability.',
-    price: 'From Rp12,000,000',
+    ctaLabel: 'Request quote',
     icon: 'mobile',
   },
   {
     name: 'Brand & E-Commerce',
     desc: 'Multi-page company profiles and storefronts with smooth catalog flows.',
-    price: 'From Rp5,000,000',
+    ctaLabel: 'Request quote',
     icon: 'store',
   },
 ]
 
 const pricing = [
   {
-    name: 'Landing Page',
-    price: 'Rp2M',
-    suffix: '/project',
-    desc: 'Focused single-page site designed to convert visitors into leads.',
-    cta: 'Start Landing Page',
+    name: 'Starter',
+    price: 'Starter',
+    suffix: 'custom quote',
+    desc: 'Focused digital product to validate your idea and launch fast on web or mobile.',
+    cta: 'Ask for estimate',
     featured: false,
     features: [
-      'Responsive single-page layout',
-      'Custom typography & styling',
-      'WhatsApp & contact CTA',
-      'Basic SEO setup',
-    ],
-  },
-  {
-    name: 'Company Profile',
-    price: 'Rp5M',
-    suffix: '/project',
-    desc: 'Everything you need to build trust and showcase your brand professionally.',
-    cta: 'Start Company Profile',
-    featured: true,
-    badge: 'Most popular',
-    features: [
-      'Up to 6 custom pages',
-      'Portfolio & case study views',
-      'Lead inquiry / order form',
-      'Performance & mobile optimization',
-      '2 rounds of revisions',
+      'Landing page or single-screen app',
+      'Custom UI/UX & responsive layout',
+      'Contact & WhatsApp CTA',
       'Launch & handover support',
     ],
   },
   {
-    name: 'Web & Online Store',
-    price: 'Rp8M',
-    suffix: '/project',
-    desc: 'Scalable storefront or custom web app tailored to your business workflow.',
-    cta: 'Start Custom Project',
+    name: 'Growth',
+    price: 'Growth',
+    suffix: 'custom quote',
+    desc: 'Built for growing businesses across web, mobile app, or brand presence.',
+    cta: 'Start free consultation',
+    featured: true,
+    badge: 'Most popular',
+    features: [
+      'Multi-page web or mobile app',
+      'Case studies, catalog, or booking flow',
+      'Lead inquiry / order system',
+      'Performance & UX optimization',
+      '2 rounds of revisions',
+      'Post-launch support',
+    ],
+  },
+  {
+    name: 'Custom',
+    price: 'Custom',
+    suffix: 'tailored scope',
+    desc: 'End-to-end web apps, mobile apps, or desktop software tailored to your workflow.',
+    cta: 'Discuss your project',
     featured: false,
     features: [
-      'Product catalog & categories',
-      'Admin dashboard & order management',
-      'Custom API integration',
+      'Web app, mobile app, or desktop software',
+      'Admin dashboard & custom APIs',
+      'Role-based access & integrations',
       'Priority support',
       'Scalable architecture',
     ],
@@ -88,13 +88,13 @@ const steps = [
 ]
 ---
 <Layout title="Home">
-  <section id="hero" data-theme="dark" class="full-bleed -mt-24 bg-[#0a0a0a] pt-36 pb-28 text-white md:pt-44 md:pb-36">
+  <section id="hero" data-theme="dark" class="full-bleed hero-curve-bg -mt-24 pt-36 pb-28 text-white md:pt-44 md:pb-36">
     <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <h1 class="animate-fade-up text-[clamp(3.2rem,9.5vw,7.5rem)] leading-[0.98] tracking-[-0.04em]">
-        <span class="block text-white">Websites Built</span>
+        <span class="block text-white">Digital Products</span>
         <span class="block">
-          <span class="bg-gradient-to-r from-white via-[#ffd6dc] to-[#ff8b98] bg-clip-text text-transparent">To Earn</span>{' '}
-          <span class="text-[#EF233C]">Trust</span>
+          <span class="bg-gradient-to-r from-white via-[#ffd6dc] to-[#ff8b98] bg-clip-text text-transparent">Built to</span>{' '}
+          <span class="text-[#EF233C]">Last</span>
         </span>
       </h1>
 
@@ -103,7 +103,7 @@ const steps = [
           <a
             id="hero-cta"
             href="/order"
-            class="group inline-flex items-center gap-2.5 rounded-full bg-[#D90429] px-7 py-4 text-sm font-bold text-white no-underline shadow-[0_0_32px_rgba(217,4,41,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EF233C]"
+            class="group inline-flex items-center gap-2.5 rounded-full bg-[#D90429] px-7 py-4 text-sm font-bold text-white no-underline transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EF233C]"
           >
             <span>Start a project</span>
             <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
@@ -117,7 +117,7 @@ const steps = [
         </div>
 
         <p class="max-w-md text-base leading-relaxed text-neutral-300 md:col-span-6 md:justify-self-end sm:text-lg">
-          We handle content, design, and launch — crafting fast, clean websites that help customers understand your value and reach out with confidence.
+          Velora Studio designs and builds fast websites, web apps, and mobile experiences for growing businesses — from concept to launch.
         </p>
       </div>
     </div>
@@ -127,24 +127,128 @@ const steps = [
     <div class="absolute inset-x-0 top-0 -translate-y-1/2">
       <TextLoop
         client:visible
-        text="Velora Studio · Websites · Web Apps · Mobile"
+        text="Web Development  •  Mobile App  •  Desktop Software  •  UI/UX Design"
         shape="line"
-        speed={75}
-        separator="✦"
+        speed={55}
+        separator="—"
         ribbon
-        ribbonColor="#D90429"
-        ribbonWidth={84}
-        fontSize={36}
-        fontWeight={800}
-        letterSpacing={2}
-        scrollBoost={0.35}
+        ribbonColor="#171717"
+        ribbonWidth={48}
+        fontSize={18}
+        fontWeight={600}
+        letterSpacing={4}
+        scrollBoost={0.25}
         pauseOnHover={false}
         uppercase
       />
     </div>
   </div>
 
-  <section id="work" class="reveal full-bleed work-squiggle-bg pt-28 pb-16 md:pt-36 md:pb-24">
+  <section id="about" class="reveal reveal-slide-up full-bleed bg-[#EDF2F4] pt-28 pb-20 md:pt-36 md:pb-28">
+    <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <h2 class="mb-10 text-4xl tracking-tight text-[#171717] sm:text-5xl">
+        Building Digital Products That Scale
+      </h2>
+
+      <div class="about-bento">
+        <article class="team-card">
+          <div class="team-grid-wrap">
+            <div class="team-grid">
+              <div class="team-cell empty"></div><div class="team-cell empty"></div><div class="team-cell empty"></div><div class="team-cell empty"></div><div class="team-cell empty"></div>
+
+              <div class="team-cell empty"></div>
+              <div class="team-cell empty"></div>
+              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces" alt="Raka Pratama" loading="lazy" /></div>
+              <div class="team-cell empty inset"></div>
+              <div class="team-cell empty"></div>
+
+              <div class="team-cell empty"></div>
+              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces" alt="Nadia Putri" loading="lazy" /></div>
+              <div class="team-cell empty"></div>
+              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces" alt="Arif Wijaya" loading="lazy" /></div>
+              <div class="team-cell empty inset"></div>
+
+              <div class="team-cell empty"></div>
+              <div class="team-cell empty inset"></div>
+              <div class="team-cell photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces" alt="Sinta Kusuma" loading="lazy" /></div>
+              <div class="team-cell empty"></div>
+              <div class="team-cell empty"></div>
+            </div>
+            <div class="team-fade"></div>
+          </div>
+
+          <div class="team-body">
+            <h3>Get to know our team</h3>
+            <a href="/order" class="team-btn">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 25 25" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 4">
+                  <path d="M5 11v4M9 7v12M12.5 5v16M16 7v12M20 11v4" />
+                </svg>
+              </span>
+              <span>Chat with Dodik</span>
+              <span class="btn-avatar" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop&crop=faces" alt="" loading="lazy" />
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <div class="bento-box bento-stats">
+          <div class="bento-num"><span data-ticker="40" data-suffix="+">40+</span></div>
+          <p class="bento-label">Projects delivered</p>
+          <p class="bento-desc">We design and build websites, mobile apps, and desktop software focused on clarity and real results.</p>
+        </div>
+
+        <div class="bento-box bento-logos">
+          <div class="bento-marquee">
+            <div class="bento-track">
+              {['Web Dev', 'Mobile App', 'Desktop', 'UI/UX', 'Web Dev', 'Mobile App', 'Desktop', 'UI/UX'].map((label) => (
+                <span class="bento-pill">{label}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-box bento-quote">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#D90429]">Velora Studio</p>
+          <blockquote class="mt-3 text-[13px] leading-relaxed text-[#171717]/70">
+            “Everything felt intentional — from the visual layout to the final build. Fast communication and zero unnecessary complexity.”
+          </blockquote>
+          <p class="mt-4 text-xs text-[#171717]/60"><b class="font-semibold text-[#171717]">— Rina Sari</b> Founder, Dapur Sari</p>
+        </div>
+
+        <div class="bento-box bento-tech">
+          <p>Technologies we use</p>
+          <div class="bento-marquee">
+            <div class="bento-track">
+              {[
+                ['Astro', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg'],
+                ['React', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg'],
+                ['TypeScript', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg'],
+                ['Tailwind', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg'],
+                ['Node.js', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg'],
+                ['Flutter', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg'],
+                ['Figma', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg'],
+                ['Astro', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg'],
+                ['React', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg'],
+                ['TypeScript', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg'],
+                ['Tailwind', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg'],
+                ['Node.js', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg'],
+                ['Flutter', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg'],
+                ['Figma', 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg'],
+              ].map(([tech, iconUrl]) => (
+                <span class="bento-tile" title={tech}>
+                  <img src={iconUrl} alt={tech} loading="lazy" />
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="reveal reveal-soft full-bleed work-squiggle-bg py-16 md:py-24">
     <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -170,7 +274,8 @@ const steps = [
           return (
             <a
               href={`/portfolio/${project.slug}`}
-              class={`group relative block aspect-[16/10] overflow-hidden rounded-xl border border-[#E8E8E8] bg-[#EDF2F4] no-underline md:aspect-auto md:h-[300px] lg:h-[340px] ${spanClass}`}
+              style={`--reveal-delay: ${i * 90}ms`}
+              class={`reveal-item group relative block aspect-[16/10] overflow-hidden rounded-xl border border-[#E8E8E8] bg-[#EDF2F4] no-underline md:aspect-auto md:h-[300px] lg:h-[340px] ${spanClass}`}
             >
               <img
                 src={project.image}
@@ -196,7 +301,7 @@ const steps = [
     </div>
   </section>
 
-  <section id="services" class="reveal full-bleed bg-white py-20 text-[#171717] md:py-28">
+  <section id="services" class="reveal reveal-soft full-bleed bg-white py-20 text-[#171717] md:py-28">
     <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
@@ -215,7 +320,8 @@ const steps = [
         {services.map((s, i) => (
           <a
             href="/order"
-            class="group flex flex-col justify-between gap-4 py-8 no-underline transition-colors hover:bg-[#EDF2F4]/40 sm:flex-row sm:items-center sm:px-4"
+            style={`--reveal-delay: ${i * 110}ms`}
+            class="reveal-slide-item group flex flex-col justify-between gap-4 py-8 no-underline hover:bg-[#EDF2F4]/40 sm:flex-row sm:items-center sm:px-4"
           >
             <div class="flex items-baseline gap-6">
               <span class="text-xs font-bold text-[#D90429]">0{i + 1}</span>
@@ -228,7 +334,7 @@ const steps = [
             </div>
 
             <div class="flex shrink-0 items-center gap-6 pl-10 sm:pl-0">
-              <span class="text-sm font-semibold text-[#171717]/80">{s.price}</span>
+              <span class="text-sm font-semibold text-[#171717]/80">{s.ctaLabel}</span>
               <span class="text-lg text-[#171717]/40 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#D90429]">
                 →
               </span>
@@ -239,7 +345,7 @@ const steps = [
     </div>
   </section>
 
-  <section id="process" class="reveal full-bleed bg-[#EDF2F4] py-20 md:py-24">
+  <section id="process" class="reveal reveal-drop full-bleed bg-white py-20 md:py-24">
     <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <div class="text-center">
         <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">Our Workflow</span>
@@ -317,8 +423,8 @@ const steps = [
     </div>
   </section>
 
-  <section id="pricing" data-theme="dark" class="reveal full-bleed bg-[#0a0a0a] py-16 text-white md:py-24">
-    <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+  <section id="pricing" data-theme="dark" class="full-bleed bg-[#0a0a0a] py-16 text-white md:py-24">
+    <div class="reveal reveal-tilt mx-auto w-full max-w-6xl px-5 sm:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <h2 class="text-4xl tracking-tight sm:text-5xl">Simple, transparent pricing</h2>
         <p class="mt-3 text-sm text-neutral-400 sm:text-base">
@@ -392,164 +498,348 @@ const steps = [
     </div>
   </section>
 
-  <section id="reviews" class="reveal py-16 md:py-24">
-    <div class="mx-auto max-w-2xl text-center">
-      <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">Client Reviews</span>
-      <h2 class="mt-3 text-4xl tracking-tight text-[#171717] sm:text-5xl">Trusted by growing teams</h2>
-      <p class="mt-3 text-sm text-[#171717]/70 sm:text-base">
-        What our clients say about working with Velora Studio.
-      </p>
+  <section id="reviews" class="reveal reveal-slide-up py-20 md:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#E8E8E8] pb-8">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">Client Reviews</span>
+        <h2 class="mt-2 text-4xl tracking-tight text-[#171717] sm:text-5xl">Trusted by growing teams</h2>
+      </div>
+      <div class="flex items-center gap-4">
+        <p class="hidden max-w-xs text-sm text-[#171717]/65 sm:block">
+          What our clients say about working with Velora Studio.
+        </p>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="review-prev"
+            aria-label="Previous review"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E8E8E8] bg-white text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#171717] hover:text-white"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            id="review-next"
+            aria-label="Next review"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E8E8E8] bg-white text-[#171717] transition-colors hover:border-[#171717] hover:bg-[#171717] hover:text-white"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
-      <article class="card-hover flex flex-col justify-between rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4] p-7">
-        <p class="text-sm leading-relaxed text-[#171717]">
-          "The process was super clear from day one. Our new catering site looks sharp on mobile and inquiries started coming in the very first week."
+    <div id="reviews-rotator" class="mt-12 grid gap-10 lg:grid-cols-12">
+      <blockquote id="review-featured" class="transition-all duration-500 ease-out lg:col-span-7">
+        <span aria-hidden="true" class="font-[family-name:var(--font-display)] text-5xl leading-none text-[#D90429]">“</span>
+        <p id="review-featured-text" class="mt-2 font-[family-name:var(--font-display)] text-2xl leading-snug tracking-tight text-[#171717] sm:text-3xl">
+          The process was super clear from day one. Our new catering site looks sharp on mobile and inquiries started coming in the very first week.
         </p>
-        <div class="mt-6 flex items-center gap-3.5 border-t border-[#8D99AE]/30 pt-4">
+        <footer class="mt-7 flex items-center gap-3.5">
           <img
+            id="review-featured-avatar"
             src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces"
             alt="Rina Sari"
             loading="lazy"
-            class="h-11 w-11 shrink-0 rounded-lg object-cover"
+            class="h-12 w-12 shrink-0 rounded-lg object-cover"
           />
           <div>
-            <div class="font-bold text-[#171717]">Rina Sari</div>
-            <div class="text-xs text-[#171717]/60">Founder, Dapur Sari</div>
+            <div id="review-featured-name" class="font-bold text-[#171717]">Rina Sari</div>
+            <div id="review-featured-role" class="text-xs text-[#171717]/60">Founder, Dapur Sari</div>
           </div>
-        </div>
-      </article>
+        </footer>
+      </blockquote>
 
-      <article class="card-hover flex flex-col justify-between rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4] p-7">
-        <p class="text-sm leading-relaxed text-[#171717]">
-          "Patients can finally check doctor schedules without calling the front desk. Fast delivery, clean layout, and zero unnecessary clutter."
-        </p>
-        <div class="mt-6 flex items-center gap-3.5 border-t border-[#8D99AE]/30 pt-4">
-          <img
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces"
-            alt="Dr. Hendra Putra"
-            loading="lazy"
-            class="h-11 w-11 shrink-0 rounded-lg object-cover"
-          />
-          <div>
-            <div class="font-bold text-[#171717]">Dr. Hendra Putra</div>
-            <div class="text-xs text-[#171717]/60">Director, Klinik Sehat</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card-hover flex flex-col justify-between rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4] p-7">
-        <p class="text-sm leading-relaxed text-[#171717]">
-          "They turned our scattered product catalog into an effortless storefront. Communication was quick and every revision landed right on mark."
-        </p>
-        <div class="mt-6 flex items-center gap-3.5 border-t border-[#8D99AE]/30 pt-4">
-          <img
-            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces"
-            alt="Bima Pratama"
-            loading="lazy"
-            class="h-11 w-11 shrink-0 rounded-lg object-cover"
-          />
-          <div>
-            <div class="font-bold text-[#171717]">Bima Pratama</div>
-            <div class="text-xs text-[#171717]/60">Owner, Toko Rumah Kita</div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="faq" class="reveal border-t border-[#E8E8E8] py-16 md:py-24">
-    <div class="mx-auto max-w-3xl">
-      <div class="text-center">
-        <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">FAQ</span>
-        <h2 class="mt-3 text-4xl tracking-tight text-[#171717] sm:text-5xl">Common questions</h2>
-        <p class="mt-3 text-sm text-[#171717]/70 sm:text-base">
-          Quick answers before we start working together.
-        </p>
-      </div>
-
-      <div class="mt-10 divide-y divide-[#E8E8E8] overflow-hidden rounded-2xl border border-[#E8E8E8] bg-white">
-        <details class="group p-6">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#171717]">
-            <span>How long does a project take?</span>
-            <span class="text-lg font-normal text-[#171717]/50 transition-transform group-open:rotate-45">+</span>
-          </summary>
-          <p class="mt-3 text-sm leading-relaxed text-[#171717]/70">
-            Typically 1 to 4 weeks depending on scope, content readiness, and feedback speed.
+      <div class="divide-y divide-[#E8E8E8] border-t border-[#E8E8E8] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10">
+        <blockquote id="review-side-1" class="py-7 transition-all duration-500 ease-out lg:pt-0">
+          <p id="review-side-1-text" class="text-sm leading-relaxed text-[#171717]/85 sm:text-base">
+            “Patients can finally check doctor schedules without calling the front desk. Fast delivery, clean layout, and zero unnecessary clutter.”
           </p>
-        </details>
-        <details class="group p-6">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#171717]">
-            <span>How does payment work?</span>
-            <span class="text-lg font-normal text-[#171717]/50 transition-transform group-open:rotate-45">+</span>
-          </summary>
-          <p class="mt-3 text-sm leading-relaxed text-[#171717]/70">
-            50% deposit upfront to kick off the project, remaining balance once approved and ready to launch.
+          <footer class="mt-5 flex items-center gap-3">
+            <img
+              id="review-side-1-avatar"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces"
+              alt="Dr. Hendra Putra"
+              loading="lazy"
+              class="h-10 w-10 shrink-0 rounded-lg object-cover"
+            />
+            <div>
+              <div id="review-side-1-name" class="text-sm font-bold text-[#171717]">Dr. Hendra Putra</div>
+              <div id="review-side-1-role" class="text-xs text-[#171717]/60">Director, Klinik Sehat</div>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote id="review-side-2" class="py-7 transition-all duration-500 ease-out lg:pb-0">
+          <p id="review-side-2-text" class="text-sm leading-relaxed text-[#171717]/85 sm:text-base">
+            “They turned our scattered product catalog into an effortless storefront. Communication was quick and every revision landed right on mark.”
           </p>
-        </details>
-        <details class="group p-6">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-[#171717]">
-            <span>Can I request revisions?</span>
-            <span class="text-lg font-normal text-[#171717]/50 transition-transform group-open:rotate-45">+</span>
-          </summary>
-          <p class="mt-3 text-sm leading-relaxed text-[#171717]/70">
-            Yes, design review and revision rounds are included in every package before launch.
-          </p>
-        </details>
+          <footer class="mt-5 flex items-center gap-3">
+            <img
+              id="review-side-2-avatar"
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces"
+              alt="Bima Pratama"
+              loading="lazy"
+              class="h-10 w-10 shrink-0 rounded-lg object-cover"
+            />
+            <div>
+              <div id="review-side-2-name" class="text-sm font-bold text-[#171717]">Bima Pratama</div>
+              <div id="review-side-2-role" class="text-xs text-[#171717]/60">Owner, Toko Rumah Kita</div>
+            </div>
+          </footer>
+        </blockquote>
       </div>
     </div>
   </section>
 
-  <section id="cta" class="reveal mb-12 rounded-3xl border border-[#E8E8E8] bg-[#EDF2F4] px-6 py-16 text-center sm:px-10 md:py-20">
-    <span class="text-xs font-semibold uppercase tracking-widest text-[#D90429]">Let’s Build Together</span>
-    <h2 class="mt-3 text-4xl tracking-tight text-[#171717] sm:text-5xl">Ready to build your website?</h2>
-    <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#171717]/75 sm:text-base">
-      Tell us about your business and we will get back to you with a clear plan — or start with a free consultation.
-    </p>
-    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-      <a class="inline-flex items-center gap-2 rounded-full bg-[#D90429] px-8 py-3.5 text-sm font-bold text-white no-underline transition-colors hover:bg-[#171717]" href="/order">
-        Start your project →
-      </a>
-      <a class="text-sm font-bold text-[#171717] underline decoration-2 underline-offset-4 hover:text-[#D90429]" href="/contact">
-        Contact us
-      </a>
+  <section id="faq" class="reveal reveal-slide-right full-bleed bg-[#EDF2F4] py-20 md:py-28">
+    <div class="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-start">
+      <div class="lg:sticky lg:top-28 lg:col-span-5">
+        <h2 class="text-4xl tracking-tight text-[#171717] sm:text-5xl">
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-4 text-sm text-[#171717]/70">
+          Have more doubts? Reach out to us at{' '}
+          <a href="mailto:halo@studioanda.com" class="font-semibold text-[#171717] underline underline-offset-4 hover:text-[#D90429]">
+            halo@studioanda.com
+          </a>
+        </p>
+
+        <div class="mt-8 rounded-2xl border border-[#E8E8E8] bg-white p-7 shadow-sm">
+          <h3 class="font-sans text-xl font-bold leading-snug text-[#171717]">
+            Need a reliable team for your next project?
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#171717]/65">
+            Velora Studio combines design and engineering to take your web, mobile, or desktop idea from 0 to launch.
+          </p>
+          <a
+            href="/order"
+            class="mt-6 inline-flex items-center gap-2.5 rounded-lg bg-[#171717] px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#D90429]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop&crop=faces"
+              alt="Dodik"
+              loading="lazy"
+              class="h-6 w-6 rounded object-cover object-top"
+            />
+            <span>Chat with Dodik</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="divide-y divide-[#8D99AE]/30 border-b border-[#8D99AE]/30 lg:col-span-7">
+        {[
+          {
+            q: 'How long does a project take?',
+            a: 'Typically 1 to 4 weeks depending on scope, content readiness, and feedback speed.',
+          },
+          {
+            q: 'How does payment work?',
+            a: '50% deposit upfront to kick off the project, remaining balance once approved and ready to launch.',
+          },
+          {
+            q: 'Can I request revisions?',
+            a: 'Yes, design review and revision rounds are included in every package before launch.',
+          },
+          {
+            q: 'What if I’m not sure which package I need?',
+            a: 'No problem at all — choose Free Consultation on our order page and leave your WhatsApp number so we can help you plan.',
+          },
+        ].map((item) => (
+          <div class="faq-item py-6 first:pt-0">
+            <button
+              type="button"
+              class="faq-trigger flex w-full cursor-pointer items-center justify-between gap-4 text-left font-semibold text-[#171717] sm:text-base"
+              aria-expanded="false"
+            >
+              <span>{item.q}</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="faq-chevron shrink-0 text-[#171717]/50">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <div>
+                <p class="pt-3 max-w-xl text-sm leading-relaxed text-[#171717]/70">
+                  {item.a}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" data-theme="dark" class="full-bleed hero-curve-bg -mb-8 border-b border-white/10 py-20 text-center text-white md:py-28">
+    <div class="reveal reveal-pop mx-auto w-full max-w-3xl px-5 sm:px-8">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#EF233C]">Let’s Build Together</span>
+      <h2 class="mt-3 text-4xl tracking-tight text-white sm:text-5xl md:text-6xl">
+        Ready to build your next product?
+      </h2>
+      <p class="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-neutral-300 sm:text-base">
+        Web, mobile, or desktop — tell us what you’re building and we’ll come back with a clear plan, or start with a free consultation.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a
+          class="group inline-flex items-center gap-2.5 rounded-full bg-[#D90429] px-8 py-4 text-sm font-bold text-white no-underline transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EF233C]"
+          href="/order"
+        >
+          <span>Start your project</span>
+          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+        </a>
+        <a
+          class="inline-flex items-center rounded-full border border-white/25 px-8 py-4 text-sm font-semibold text-white no-underline transition-colors duration-200 hover:border-white hover:bg-white/10"
+          href="/contact"
+        >
+          Contact us
+        </a>
+      </div>
     </div>
   </section>
 
   <script>
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const reveals = document.querySelectorAll('.reveal')
+    const runTicker = (el: HTMLElement) => {
+      const target = Number(el.dataset.ticker)
+      const prefix = el.dataset.prefix || ''
+      const suffix = el.dataset.suffix || ''
+      const start = performance.now()
+      const duration = 900
+      const tick = (now: number) => {
+        const p = Math.min((now - start) / duration, 1)
+        const eased = 1 - Math.pow(1 - p, 3)
+        const val = Math.round(eased * target)
+        el.textContent = `${prefix}${val}${suffix}`
+        if (p < 1) requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    }
+
+    const reveals = document.querySelectorAll<HTMLElement>('.reveal')
     if (reduced) {
       reveals.forEach((el) => el.classList.add('is-visible'))
     } else {
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle('is-visible', entry.isIntersecting)
+            const isIn = entry.isIntersecting
+            entry.target.classList.toggle('is-visible', isIn)
+            if (isIn) {
+              entry.target.querySelectorAll<HTMLElement>('[data-ticker]').forEach(runTicker)
+            }
           })
         },
-        { threshold: 0.1 }
+        { threshold: 0.05, rootMargin: '0px 0px -8% 0px' }
       )
       reveals.forEach((el) => io.observe(el))
     }
 
-    if (!reduced) {
-      document.querySelectorAll<HTMLElement>('[data-ticker]').forEach((el) => {
-        const target = Number(el.dataset.ticker)
-        const prefix = el.dataset.prefix || ''
-        const suffix = el.dataset.suffix || ''
-        const start = performance.now()
-        const duration = 900
-        const tick = (now: number) => {
-          const p = Math.min((now - start) / duration, 1)
-          const eased = 1 - Math.pow(1 - p, 3)
-          const val = Math.round(eased * target)
-          el.textContent = `${prefix}${val}${suffix}`
-          if (p < 1) requestAnimationFrame(tick)
+    const reviews = [
+      {
+        text: 'The process was super clear from day one. Our new catering site looks sharp on mobile and inquiries started coming in the very first week.',
+        name: 'Rina Sari',
+        role: 'Founder, Dapur Sari',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces',
+      },
+      {
+        text: 'Patients can finally check doctor schedules without calling the front desk. Fast delivery, clean layout, and zero unnecessary clutter.',
+        name: 'Dr. Hendra Putra',
+        role: 'Director, Klinik Sehat',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces',
+      },
+      {
+        text: 'They turned our scattered product catalog into an effortless storefront. Communication was quick and every revision landed right on mark.',
+        name: 'Bima Pratama',
+        role: 'Owner, Toko Rumah Kita',
+        avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces',
+      },
+    ]
+
+    const rotator = document.getElementById('reviews-rotator')
+    const featuredCard = document.getElementById('review-featured')
+    const side1Card = document.getElementById('review-side-1')
+    const side2Card = document.getElementById('review-side-2')
+    const prevBtn = document.getElementById('review-prev')
+    const nextBtn = document.getElementById('review-next')
+
+    let activeReview = 0
+    let reviewTimer: ReturnType<typeof setInterval> | null = null
+
+    const renderReviews = () => {
+      const f = reviews[activeReview]
+      const s1 = reviews[(activeReview + 1) % reviews.length]
+      const s2 = reviews[(activeReview + 2) % reviews.length]
+
+      const setText = (id: string, val: string) => {
+        const el = document.getElementById(id)
+        if (el) el.textContent = val
+      }
+      const setImg = (id: string, src: string, alt: string) => {
+        const el = document.getElementById(id) as HTMLImageElement | null
+        if (el) {
+          el.src = src
+          el.alt = alt
         }
-        requestAnimationFrame(tick)
-      })
+      }
+
+      setText('review-featured-text', f.text)
+      setText('review-featured-name', f.name)
+      setText('review-featured-role', f.role)
+      setImg('review-featured-avatar', f.avatar, f.name)
+
+      setText('review-side-1-text', `“${s1.text}”`)
+      setText('review-side-1-name', s1.name)
+      setText('review-side-1-role', s1.role)
+      setImg('review-side-1-avatar', s1.avatar, s1.name)
+
+      setText('review-side-2-text', `“${s2.text}”`)
+      setText('review-side-2-name', s2.name)
+      setText('review-side-2-role', s2.role)
+      setImg('review-side-2-avatar', s2.avatar, s2.name)
     }
+
+    const shiftReview = (delta: number) => {
+      const cards = [featuredCard, side1Card, side2Card]
+      cards.forEach((c) => c?.classList.add('opacity-0', 'translate-y-2'))
+      window.setTimeout(() => {
+        activeReview = (activeReview + delta + reviews.length) % reviews.length
+        renderReviews()
+        cards.forEach((c) => c?.classList.remove('opacity-0', 'translate-y-2'))
+      }, 220)
+    }
+
+    const startAutoReview = () => {
+      if (reduced || reviewTimer) return
+      reviewTimer = setInterval(() => shiftReview(1), 5000)
+    }
+    const stopAutoReview = () => {
+      if (reviewTimer) {
+        clearInterval(reviewTimer)
+        reviewTimer = null
+      }
+    }
+
+    prevBtn?.addEventListener('click', () => {
+      stopAutoReview()
+      shiftReview(-1)
+      startAutoReview()
+    })
+    nextBtn?.addEventListener('click', () => {
+      stopAutoReview()
+      shiftReview(1)
+      startAutoReview()
+    })
+    rotator?.addEventListener('mouseenter', stopAutoReview)
+    rotator?.addEventListener('mouseleave', startAutoReview)
+    startAutoReview()
+
+    document.querySelectorAll<HTMLElement>('.faq-item').forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger')
+      btn?.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('is-open')
+        btn.setAttribute('aria-expanded', String(isOpen))
+      })
+    })
   </script>
 </Layout>
