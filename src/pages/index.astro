@@ -27,11 +27,42 @@ const landingProjects =
       }))
     : PROJECTS
 
-const apiPricing = await fetchPublic<Array<{ name: string; suffix: string; desc: string; featured?: boolean }>>('pricing', [])
+const apiPricing = await fetchPublic<
+  Array<{ name: string; suffix: string; desc: string; featured?: boolean; cta?: string; badge?: string; features?: string[] }>
+>('pricing', [])
 const apiFaqs = await fetchPublic<Array<{ q: string; a: string; category?: string }>>('faq', [])
 const generalFaqs = apiFaqs.filter((f) => !f.category || f.category === 'general')
 const apiReviews = await fetchPublic<Array<{ name: string; role: string; quote: string; avatar?: string; featured?: boolean }>>('reviews', [])
-const apiSettings = await fetchPublic<{ hero_title?: string; contact_email?: string; contact_wa?: string; location?: string }>('settings', {})
+const apiSettings = await fetchPublic<{
+  hero_title?: string
+  hero_subtitle?: string
+  ribbon_text?: string
+  projects_count_label?: string
+  contact_email?: string
+  contact_wa?: string
+  location?: string
+  contact_person_name?: string
+  contact_person_photo?: string
+}>('settings', {})
+
+const rawHeroTitle = apiSettings.hero_title?.trim() || 'Digital Products Built to Last'
+const heroWords = rawHeroTitle.split(/\s+/).filter(Boolean)
+const heroLastWord = heroWords.length > 1 ? heroWords.pop()! : ''
+const heroFirstPart = heroWords.join(' ')
+const heroSubtitle =
+  apiSettings.hero_subtitle?.trim() ||
+  'Velora Studio designs and builds fast websites, web apps, and mobile experiences for growing businesses — from concept to launch.'
+const ribbonText =
+  apiSettings.ribbon_text?.trim() ||
+  'Web Development  •  Mobile App  •  Desktop Software  •  UI/UX Design'
+const countLabel = apiSettings.projects_count_label?.trim() || '40+'
+const countMatch = countLabel.match(/^(\d+)(.*)$/)
+const tickerNum = countMatch?.[1] || ''
+const tickerSuffix = countMatch?.[2] || ''
+const contactPersonName = apiSettings.contact_person_name?.trim() || 'Dodik'
+const contactPersonPhoto =
+  apiSettings.contact_person_photo?.trim() ||
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop&crop=faces'
 const apiTeam = await fetchPublic<Array<{ name: string; slug?: string; role: string; photo: string; links?: string }>>('team', [])
 const teamSlug = (m: { name: string; slug?: string }) => m.slug?.trim() || m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const fallbackAvatar = '/brand/avatar-fallback.svg'
@@ -159,12 +190,18 @@ const basePricing = [
 const pricing = basePricing.map((plan, idx) => {
   const remote = apiPricing[idx]
   if (!remote) return plan
+  const remoteFeatures = Array.isArray(remote.features)
+    ? remote.features.map((f) => String(f).trim()).filter(Boolean)
+    : []
   return {
     ...plan,
     name: remote.name || plan.name,
     price: remote.name || plan.price,
     suffix: remote.suffix || plan.suffix,
     desc: remote.desc || plan.desc,
+    cta: remote.cta?.trim() || plan.cta,
+    badge: remote.badge !== undefined ? remote.badge.trim() || undefined : plan.badge,
+    features: remoteFeatures.length > 0 ? remoteFeatures : plan.features,
     featured: typeof remote.featured === 'boolean' ? remote.featured : plan.featured,
   }
 })
@@ -180,11 +217,22 @@ const steps = [
   <section id="hero" data-theme="dark" class="full-bleed hero-curve-bg -mt-24 pt-36 pb-28 text-white md:pt-44 md:pb-36">
     <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <h1 class="animate-fade-up text-[clamp(3.2rem,9.5vw,7.5rem)] leading-[0.98] tracking-[-0.04em]">
-        <span class="block text-white">Digital Products</span>
-        <span class="block">
-          <span class="bg-gradient-to-r from-white via-[#ffd6dc] to-[#ff8b98] bg-clip-text text-transparent">Built to</span>{' '}
-          <span class="text-[#EF233C]">Last</span>
-        </span>
+        {rawHeroTitle === 'Digital Products Built to Last' ? (
+          <>
+            <span class="block text-white">Digital Products</span>
+            <span class="block">
+              <span class="bg-gradient-to-r from-white via-[#ffd6dc] to-[#ff8b98] bg-clip-text text-transparent">Built to</span>{' '}
+              <span class="text-[#EF233C]">Last</span>
+            </span>
+          </>
+        ) : (
+          <>
+            <span class="bg-gradient-to-r from-white via-[#ffd6dc] to-[#ff8b98] bg-clip-text text-transparent">{heroFirstPart}</span>
+            {heroLastWord && (
+              <> <span class="text-[#EF233C]">{heroLastWord}</span></>
+            )}
+          </>
+        )}
       </h1>
 
       <div class="animate-fade-up-delay-2 mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:items-center">
@@ -206,7 +254,7 @@ const steps = [
         </div>
 
         <p class="max-w-md text-base leading-relaxed text-neutral-300 md:col-span-6 md:justify-self-end sm:text-lg">
-          Velora Studio designs and builds fast websites, web apps, and mobile experiences for growing businesses — from concept to launch.
+          {heroSubtitle}
         </p>
       </div>
     </div>
@@ -216,7 +264,7 @@ const steps = [
     <div class="absolute inset-x-0 top-0 -translate-y-1/2">
       <TextLoop
         client:only="react"
-        text="Web Development  •  Mobile App  •  Desktop Software  •  UI/UX Design"
+        text={ribbonText}
         shape="line"
         speed={55}
         separator="—"
@@ -274,16 +322,22 @@ const steps = [
                   <path d="M5 11v4M9 7v12M12.5 5v16M16 7v12M20 11v4" />
                 </svg>
               </span>
-              <span>Chat with Dodik</span>
+              <span>Chat with {contactPersonName}</span>
               <span class="btn-avatar" aria-hidden="true">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop&crop=faces" alt="" loading="lazy" />
+                <img src={contactPersonPhoto} alt="" loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" />
               </span>
             </a>
           </div>
         </article>
 
         <div class="bento-box bento-stats">
-          <div class="bento-num"><span data-ticker="40" data-suffix="+">40+</span></div>
+          <div class="bento-num">
+            {tickerNum ? (
+              <span data-ticker={tickerNum} data-suffix={tickerSuffix}>{countLabel}</span>
+            ) : (
+              <span>{countLabel}</span>
+            )}
+          </div>
           <p class="bento-label">Projects delivered</p>
           <p class="bento-desc">We design and build websites, mobile apps, and desktop software focused on clarity and real results.</p>
         </div>
@@ -367,9 +421,10 @@ const steps = [
               class={`reveal-item group relative block aspect-[16/10] overflow-hidden rounded-xl border border-[#E8E8E8] bg-[#EDF2F4] no-underline md:aspect-auto md:h-[300px] lg:h-[340px] ${spanClass}`}
             >
               <img
-                src={project.image}
+                src={(project.image || '').replace(/\s+/g, '') || fallbackAvatar}
                 alt={project.title}
                 loading="lazy"
+                onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/20 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -622,19 +677,20 @@ const steps = [
       <blockquote id="review-featured" class="transition-all duration-500 ease-out lg:col-span-7">
         <span aria-hidden="true" class="font-[family-name:var(--font-display)] text-5xl leading-none text-[#D90429]">“</span>
         <p id="review-featured-text" class="mt-2 font-[family-name:var(--font-display)] text-2xl leading-snug tracking-tight text-[#171717] sm:text-3xl">
-          The process was super clear from day one. Our new catering site looks sharp on mobile and inquiries started coming in the very first week.
+          {liveReviews[0].text}
         </p>
         <footer class="mt-7 flex items-center gap-3.5">
           <img
             id="review-featured-avatar"
-            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&crop=faces"
-            alt="Rina Sari"
+            src={liveReviews[0].avatar}
+            alt={liveReviews[0].name}
             loading="lazy"
+            onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
             class="h-12 w-12 shrink-0 rounded-lg object-cover"
           />
           <div>
-            <div id="review-featured-name" class="font-bold text-[#171717]">Rina Sari</div>
-            <div id="review-featured-role" class="text-xs text-[#171717]/60">Founder, Dapur Sari</div>
+            <div id="review-featured-name" class="font-bold text-[#171717]">{liveReviews[0].name}</div>
+            <div id="review-featured-role" class="text-xs text-[#171717]/60">{liveReviews[0].role}</div>
           </div>
         </footer>
       </blockquote>
@@ -642,38 +698,40 @@ const steps = [
       <div class="divide-y divide-[#E8E8E8] border-t border-[#E8E8E8] lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10">
         <blockquote id="review-side-1" class="py-7 transition-all duration-500 ease-out lg:pt-0">
           <p id="review-side-1-text" class="text-sm leading-relaxed text-[#171717]/85 sm:text-base">
-            “Patients can finally check doctor schedules without calling the front desk. Fast delivery, clean layout, and zero unnecessary clutter.”
+            “{liveReviews[1].text}”
           </p>
           <footer class="mt-5 flex items-center gap-3">
             <img
               id="review-side-1-avatar"
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces"
-              alt="Dr. Hendra Putra"
+              src={liveReviews[1].avatar}
+              alt={liveReviews[1].name}
               loading="lazy"
+              onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
               class="h-10 w-10 shrink-0 rounded-lg object-cover"
             />
             <div>
-              <div id="review-side-1-name" class="text-sm font-bold text-[#171717]">Dr. Hendra Putra</div>
-              <div id="review-side-1-role" class="text-xs text-[#171717]/60">Director, Klinik Sehat</div>
+              <div id="review-side-1-name" class="text-sm font-bold text-[#171717]">{liveReviews[1].name}</div>
+              <div id="review-side-1-role" class="text-xs text-[#171717]/60">{liveReviews[1].role}</div>
             </div>
           </footer>
         </blockquote>
 
         <blockquote id="review-side-2" class="py-7 transition-all duration-500 ease-out lg:pb-0">
           <p id="review-side-2-text" class="text-sm leading-relaxed text-[#171717]/85 sm:text-base">
-            “They turned our scattered product catalog into an effortless storefront. Communication was quick and every revision landed right on mark.”
+            “{liveReviews[2].text}”
           </p>
           <footer class="mt-5 flex items-center gap-3">
             <img
               id="review-side-2-avatar"
-              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&crop=faces"
-              alt="Bima Pratama"
+              src={liveReviews[2].avatar}
+              alt={liveReviews[2].name}
               loading="lazy"
+              onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
               class="h-10 w-10 shrink-0 rounded-lg object-cover"
             />
             <div>
-              <div id="review-side-2-name" class="text-sm font-bold text-[#171717]">Bima Pratama</div>
-              <div id="review-side-2-role" class="text-xs text-[#171717]/60">Owner, Toko Rumah Kita</div>
+              <div id="review-side-2-name" class="text-sm font-bold text-[#171717]">{liveReviews[2].name}</div>
+              <div id="review-side-2-role" class="text-xs text-[#171717]/60">{liveReviews[2].role}</div>
             </div>
           </footer>
         </blockquote>
@@ -706,12 +764,13 @@ const steps = [
             class="mt-6 inline-flex items-center gap-2.5 rounded-lg bg-[#171717] px-4 py-2.5 text-sm font-semibold text-white no-underline transition-colors hover:bg-[#D90429]"
           >
             <img
-              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=64&h=64&fit=crop&crop=faces"
-              alt="Dodik"
+              src={contactPersonPhoto}
+              alt={contactPersonName}
               loading="lazy"
+              onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
               class="h-6 w-6 rounded object-cover object-top"
             />
-            <span>Chat with Dodik</span>
+            <span>Chat with {contactPersonName}</span>
           </a>
         </div>
       </div>

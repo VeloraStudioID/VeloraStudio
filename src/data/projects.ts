@@ -19,6 +19,7 @@ export type Project = {
   url: string
   tone: string
   image: string
+  gallery?: string[]
   results: ProjectResult[]
   quote: {
     text: string

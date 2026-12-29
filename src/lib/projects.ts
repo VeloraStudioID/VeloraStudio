@@ -8,6 +8,8 @@ export interface ApiProject {
   tags: string
   summary: string
   image: string
+  live_url?: string
+  gallery?: string[]
   featured?: boolean
   status?: string
   client?: string
@@ -46,6 +48,10 @@ export async function fetchAllProjects(): Promise<Project[]> {
     const base = PROJECTS.find((item) => item.slug === s)
     const customResults = parseProjectResults(p.results)
     const cleanImage = p.image?.replace(/\s+/g, '') || ''
+    const cleanLiveUrl = p.live_url?.trim() || ''
+    const cleanGallery = Array.isArray(p.gallery)
+      ? p.gallery.map((u) => String(u).replace(/\s+/g, '')).filter(Boolean)
+      : []
     const tags = p.tags
       ? p.tags.split(',').map((t) => t.trim()).filter(Boolean)
       : base?.tags || ['Project']
@@ -58,6 +64,8 @@ export async function fetchAllProjects(): Promise<Project[]> {
         tags,
         summary: p.summary || base.summary,
         image: cleanImage || base.image,
+        gallery: cleanGallery.length > 0 ? cleanGallery : base.gallery,
+        url: cleanLiveUrl || base.url,
         client: p.client || base.client,
         industry: p.industry || base.industry,
         duration: p.duration || base.duration,
@@ -83,8 +91,9 @@ export async function fetchAllProjects(): Promise<Project[]> {
       year: p.year || '2026',
       role: 'Design & Development',
       tone: 'bg-[#EDF2F4] text-[#171717]',
-      url: '',
+      url: cleanLiveUrl,
       image: cleanImage || '/brand/avatar-fallback.svg',
+      gallery: cleanGallery,
       results: customResults || [
         { value: 'Fast', label: 'Optimized load speed and smooth UX' },
         { value: 'Responsive', label: 'Tailored across desktop and mobile' },

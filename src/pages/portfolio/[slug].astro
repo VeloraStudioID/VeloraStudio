@@ -79,12 +79,28 @@ const nextProject = allProjects[(idx + 1) % allProjects.length]
   )}
 
   <div class="mt-14 grid gap-5 sm:grid-cols-2">
-    <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4]">
-      <img src={project.image || '/brand/avatar-fallback.svg'} alt={`${project.title} visual layout`} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" class="h-full w-full object-cover" />
-    </div>
-    <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4]">
-      <img src={project.image || '/brand/avatar-fallback.svg'} alt={`${project.title} mobile view`} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" class="h-full w-full object-cover object-right-top" />
-    </div>
+    {project.gallery && project.gallery.length > 0 ? (
+      project.gallery.map((imgUrl, i) => (
+        <div class={`overflow-hidden rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4] ${project.gallery!.length === 1 ? 'aspect-[16/9] sm:col-span-2' : 'aspect-[4/3]'}`}>
+          <img
+            src={imgUrl}
+            alt={`${project.title} gallery ${i + 1}`}
+            loading="lazy"
+            onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      ))
+    ) : (
+      <>
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4]">
+          <img src={project.image || '/brand/avatar-fallback.svg'} alt={`${project.title} visual layout`} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" class="h-full w-full object-cover" />
+        </div>
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4]">
+          <img src={project.image || '/brand/avatar-fallback.svg'} alt={`${project.title} mobile view`} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" class="h-full w-full object-cover object-right-top" />
+        </div>
+      </>
+    )}
   </div>
 
   <section class="mt-20 border-t border-[#E8E8E8] pt-14">

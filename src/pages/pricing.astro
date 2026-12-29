@@ -2,7 +2,12 @@
 import Layout from '../layouts/Layout.astro'
 import { fetchPublic } from '../lib/cms'
 
-const apiPricing = await fetchPublic<Array<{ name: string; suffix: string; desc: string; featured?: boolean }>>('pricing', [])
+const apiPricing = await fetchPublic<
+  Array<{ name: string; suffix: string; desc: string; featured?: boolean; cta?: string; badge?: string; features?: string[] }>
+>('pricing', [])
+const apiComparison = await fetchPublic<
+  Array<{ feature: string; starter: string; growth: string; custom: string }>
+>('pricing_comparison', [])
 
 const basePlans = [
   {
@@ -56,17 +61,23 @@ const basePlans = [
 const plans = basePlans.map((plan, idx) => {
   const remote = apiPricing[idx]
   if (!remote) return plan
+  const remoteFeatures = Array.isArray(remote.features)
+    ? remote.features.map((f) => String(f).trim()).filter(Boolean)
+    : []
   return {
     ...plan,
     name: remote.name || plan.name,
     price: remote.name || plan.price,
     suffix: remote.suffix || plan.suffix,
     desc: remote.desc || plan.desc,
+    cta: remote.cta?.trim() || plan.cta,
+    badge: remote.badge !== undefined ? remote.badge.trim() || undefined : plan.badge,
+    features: remoteFeatures.length > 0 ? remoteFeatures : plan.features,
     featured: typeof remote.featured === 'boolean' ? remote.featured : plan.featured,
   }
 })
 
-const comparison = [
+const defaultComparison = [
   { feature: 'Custom UI/UX design', starter: '✓', growth: '✓', custom: 'Full system' },
   { feature: 'Platform coverage', starter: 'Web or mobile', growth: 'Web / mobile', custom: 'Web, mobile & desktop' },
   { feature: 'Product scope', starter: '1 page / core flow', growth: 'Multi-page / app', custom: 'End-to-end tailored' },
@@ -82,6 +93,8 @@ const comparison = [
   { feature: 'Revision rounds', starter: '1 round', growth: '2 rounds', custom: 'Flexible' },
   { feature: 'Post-launch support', starter: '14 days', growth: '30 days', custom: 'Dedicated' },
 ]
+
+const comparison = apiComparison.length > 0 ? apiComparison : defaultComparison
 ---
 <Layout title="Pricing">
   <section class="py-6">

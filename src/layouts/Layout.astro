@@ -1,7 +1,32 @@
 ---
 import '../styles/global.css'
+import { fetchPublic } from '../lib/cms'
 
-const { title } = Astro.props
+const { title, description } = Astro.props
+const settings = await fetchPublic<{
+  meta_title?: string
+  meta_description?: string
+  og_image?: string
+  instagram_url?: string
+  linkedin_url?: string
+  twitter_url?: string
+  github_url?: string
+}>('settings', {})
+
+const brandName = settings.meta_title?.trim() || 'Velora Studio'
+const metaDesc =
+  description ||
+  settings.meta_description?.trim() ||
+  'Velora Studio designs and builds fast websites, web apps, and mobile experiences for growing businesses.'
+const ogImage = settings.og_image?.trim() || ''
+
+const socials = [
+  { label: 'Instagram', href: settings.instagram_url?.trim() || 'https://instagram.com' },
+  { label: 'LinkedIn', href: settings.linkedin_url?.trim() || 'https://linkedin.com' },
+  { label: 'Twitter', href: settings.twitter_url?.trim() || 'https://x.com' },
+  { label: 'GitHub', href: settings.github_url?.trim() || 'https://github.com' },
+]
+
 const menu = [
   ['/', 'Home', ''],
   ['/about', 'Studio', ''],
@@ -25,7 +50,11 @@ const megaServices = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <title>{title} | Velora Studio</title>
+    <title>{title} | {brandName}</title>
+    <meta name="description" content={metaDesc} />
+    <meta property="og:title" content={`${title} | ${brandName}`} />
+    <meta property="og:description" content={metaDesc} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
   </head>
   <body class="bg-white text-[#171717] antialiased">
     <header id="site-header" class="site-header">
@@ -128,10 +157,13 @@ const megaServices = [
             <div>
               <h3 class="text-sm font-bold text-white">Socials</h3>
               <ul class="mt-4 space-y-2.5 text-sm text-[#EDF2F4]/70">
-                <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-white">Instagram</a></li>
-                <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-white">LinkedIn</a></li>
-                <li><a href="https://x.com" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-white">Twitter</a></li>
-                <li><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="no-underline hover:text-white">GitHub</a></li>
+                {socials.map((s) => (
+                  <li>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" class="no-underline hover:text-white">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -265,6 +297,25 @@ const megaServices = [
         const isHidden = mobileMenu?.classList.toggle('hidden')
         navToggle.setAttribute('aria-expanded', String(!isHidden))
       })
+
+      try {
+        if (!navigator.webdriver && location.pathname) {
+          const payload = JSON.stringify({
+            path: location.pathname,
+            referrer: document.referrer || '',
+          })
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('/api/track', new Blob([payload], { type: 'application/json' }))
+          } else {
+            fetch('/api/track', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              keepalive: true,
+            }).catch(() => {})
+          }
+        }
+      } catch {}
     </script>
   </body>
 </html>
