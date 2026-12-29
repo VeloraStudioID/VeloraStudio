@@ -29,6 +29,12 @@ const landingProjects =
 const apiPricing = await fetchPublic<Array<{ name: string; suffix: string; desc: string; featured?: boolean }>>('pricing', [])
 const apiFaqs = await fetchPublic<Array<{ q: string; a: string }>>('faq', [])
 const apiSettings = await fetchPublic<{ hero_title?: string; contact_email?: string; contact_wa?: string }>('settings', {})
+const apiTeam = await fetchPublic<Array<{ name: string; role: string; photo: string; links?: string }>>('team', [])
+const teamSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const t0 = apiTeam[0] ?? { name: 'Raka Pratama', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces' }
+const t1 = apiTeam[1] ?? { name: 'Nadia Putri', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces' }
+const t2 = apiTeam[2] ?? { name: 'Arif Wijaya', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces' }
+const t3 = apiTeam[3] ?? { name: 'Sinta Kusuma', photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces' }
 
 const services = [
   {
@@ -185,19 +191,19 @@ const steps = [
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
-              <a href="/team/raka-pratama" class="team-cell photo" title="Raka Pratama — View portfolio"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces" alt="Raka Pratama" loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t0.name)}`} class="team-cell photo" title={`${t0.name} — View portfolio`}><img src={t0.photo} alt={t0.name} loading="lazy" /></a>
               <div class="team-cell empty inset"></div>
               <div class="team-cell empty"></div>
 
               <div class="team-cell empty"></div>
-              <a href="/team/nadia-putri" class="team-cell photo" title="Nadia Putri — View portfolio"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces" alt="Nadia Putri" loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t1.name)}`} class="team-cell photo" title={`${t1.name} — View portfolio`}><img src={t1.photo} alt={t1.name} loading="lazy" /></a>
               <div class="team-cell empty"></div>
-              <a href="/team/arif-wijaya" class="team-cell photo" title="Arif Wijaya — View portfolio"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces" alt="Arif Wijaya" loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t2.name)}`} class="team-cell photo" title={`${t2.name} — View portfolio`}><img src={t2.photo} alt={t2.name} loading="lazy" /></a>
               <div class="team-cell empty inset"></div>
 
               <div class="team-cell empty"></div>
               <div class="team-cell empty inset"></div>
-              <a href="/team/sinta-kusuma" class="team-cell photo" title="Sinta Kusuma — View portfolio"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces" alt="Sinta Kusuma" loading="lazy" /></a>
+              <a href={`/team/${teamSlug(t3.name)}`} class="team-cell photo" title={`${t3.name} — View portfolio`}><img src={t3.photo} alt={t3.name} loading="lazy" /></a>
               <div class="team-cell empty"></div>
               <div class="team-cell empty"></div>
             </div>

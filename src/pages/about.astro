@@ -1,6 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { TEAM } from '../data/team'
+import { fetchPublic } from '../lib/cms'
+
+const apiTeam = await fetchPublic<Array<{ name: string; role: string; photo: string; links?: string }>>('team', [])
+const teamList =
+  apiTeam.length > 0
+    ? apiTeam.map((m) => ({
+        slug: m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        name: m.name,
+        role: m.role,
+        photo: m.photo,
+      }))
+    : TEAM
 ---
 <Layout title="About">
   <section class="max-w-3xl py-6">
@@ -22,7 +34,7 @@ import { TEAM } from '../data/team'
     </div>
 
     <div class="group/grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {TEAM.map((member) => (
+      {teamList.map((member) => (
         <a
           href={`/team/${member.slug}`}
           class="group block no-underline transition-all duration-300 group-hover/grid:opacity-55 group-hover/grid:grayscale group-hover/grid:blur-[2px] hover:!opacity-100 hover:!grayscale-0 hover:!blur-none"
