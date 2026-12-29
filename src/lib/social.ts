@@ -46,15 +46,27 @@ export function detectSocialPlatform(rawUrl: string, rawLabel = ''): SocialPlatf
 export function normalizeLinkHref(rawUrl: string): string {
   const trimmed = rawUrl.trim()
   if (!trimmed) return '#'
+  const lower = trimmed.toLowerCase()
   if (
-    trimmed.startsWith('https://') ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('mailto:')
+    lower.startsWith('javascript:') ||
+    lower.startsWith('data:') ||
+    lower.startsWith('vbscript:') ||
+    lower.startsWith('file:')
+  ) {
+    return '#'
+  }
+  if (
+    lower.startsWith('https://') ||
+    lower.startsWith('http://') ||
+    lower.startsWith('mailto:')
   ) {
     return trimmed
   }
-  if (trimmed.includes('@') && !trimmed.includes('/')) {
+  if (trimmed.includes('@') && !trimmed.includes('/') && !trimmed.includes(':')) {
     return `mailto:${trimmed}`
+  }
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+    return '#'
   }
   return `https://${trimmed}`
 }

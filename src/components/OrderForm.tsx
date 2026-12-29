@@ -53,7 +53,7 @@ export default function OrderForm() {
       setProjectType('')
       setTimeline('')
       setPesan(
-        `Request #${data.id} received! We will contact you on WhatsApp shortly for your free consultation.`
+        `Request ${data.ref || `#${data.id}`} received! We will contact you on WhatsApp shortly for your free consultation.`
       )
     } catch (err) {
       setErrorMsg(
@@ -94,6 +94,7 @@ export default function OrderForm() {
                 <button
                   key={item}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setProjectType(active ? '' : item)}
                   className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                     active
@@ -119,6 +120,7 @@ export default function OrderForm() {
                 <button
                   key={item}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setTimeline(active ? '' : item)}
                   className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                     active
@@ -142,6 +144,9 @@ export default function OrderForm() {
               id="order-nama"
               type="text"
               required
+              minLength={2}
+              maxLength={80}
+              autoComplete="name"
               value={nama}
               onChange={(e) => setNama(e.target.value)}
               placeholder="e.g. Budi Santoso"
@@ -155,7 +160,10 @@ export default function OrderForm() {
             <input
               id="order-wa"
               type="tel"
+              inputMode="tel"
               required
+              maxLength={18}
+              autoComplete="tel"
               value={wa}
               onChange={(e) => setWa(e.target.value)}
               placeholder="e.g. 0812-3456-7890"
@@ -171,6 +179,8 @@ export default function OrderForm() {
           <textarea
             id="order-cerita"
             required
+            minLength={5}
+            maxLength={1800}
             rows={4}
             value={cerita}
             onChange={(e) => setCerita(e.target.value)}
@@ -179,16 +189,18 @@ export default function OrderForm() {
           />
         </div>
 
-        <input
-          type="text"
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-          className="hidden"
-          aria-hidden="true"
-        />
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="order-website">Leave this field empty</label>
+          <input
+            id="order-website"
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
 
         {errorMsg && (
           <div role="alert" className="rounded-xl border border-[#D90429]/25 bg-[#D90429]/5 px-4 py-3 text-sm font-medium text-[#D90429]">

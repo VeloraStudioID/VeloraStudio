@@ -322,15 +322,66 @@
 
 @media (max-width: 1024px) {
   .about-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .about-bento > .team-card {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .bento-stats {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 240px;
+    padding-bottom: 92px;
+  }
+  .bento-quote {
+    grid-column: 2;
+    grid-row: auto;
+    min-height: 240px;
+    padding: 26px;
+  }
+  .bento-logos {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 76px;
+  }
+  .bento-tech {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 84px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-bento {
     display: flex;
     flex-direction: column;
-    max-width: 420px;
-    margin-inline: auto;
   }
-  .bento-stats { height: 300px; }
-  .bento-logos { height: 96px; }
-  .bento-quote { height: 220px; }
-  .bento-tech { height: 96px; padding-right: 16px; }
+  .bento-stats {
+    min-height: 220px;
+    padding-bottom: 84px;
+  }
+  .bento-quote {
+    min-height: auto;
+    padding: 24px;
+  }
+  .bento-logos {
+    min-height: 72px;
+  }
+  .bento-tech {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding: 16px;
+    gap: 10px;
+  }
+  .bento-num {
+    font-size: 62px;
+    line-height: 68px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

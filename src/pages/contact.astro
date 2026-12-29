@@ -1,12 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import { fetchPublic } from '../lib/cms'
+import { fetchSettings } from '../lib/cms'
 
-const settings = await fetchPublic<{ contact_email?: string; contact_wa?: string; location?: string }>('settings', {})
+const settings = await fetchSettings(Astro.locals)
 const contactEmail = settings.contact_email || 'halo@studioanda.com'
 const contactWa = settings.contact_wa || '+62 812-0000-0000'
 const waDigits = contactWa.replace(/\D/g, '').replace(/^0/, '62')
 const studioLocation = settings.location || 'Sidoarjo, East Java, Indonesia'
+const contactPersonName = settings.contact_person_name?.trim() || 'Dodik'
+const contactPersonPhoto =
+  settings.contact_person_photo?.trim() ||
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160&h=160&fit=crop&crop=faces'
 ---
 <Layout title="Contact">
   <section class="py-10 md:py-14">
@@ -21,8 +25,8 @@ const studioLocation = settings.location || 'Sidoarjo, East Java, Indonesia'
     <div class="mt-14 grid gap-10 border-t border-[#E8E8E8] pt-12 sm:grid-cols-3">
       <div>
         <img
-          src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160&h=160&fit=crop&crop=faces"
-          alt="Dodik"
+          src={contactPersonPhoto}
+          alt={contactPersonName}
           loading="lazy"
           onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
           class="h-16 w-16 rounded-xl border border-[#E8E8E8] bg-[#EDF2F4] object-cover object-top"
@@ -30,7 +34,7 @@ const studioLocation = settings.location || 'Sidoarjo, East Java, Indonesia'
         <h2 class="mt-6 font-sans text-xl font-semibold text-[#171717]">
           Need to discuss your project?
         </h2>
-        <p class="mt-1.5 text-base text-[#171717]/55">Arrange a chat with Dodik</p>
+        <p class="mt-1.5 text-base text-[#171717]/55">Arrange a chat with {contactPersonName}</p>
         <a
           href="/order"
           class="mt-6 inline-block text-base font-semibold text-[#171717] underline decoration-2 underline-offset-4 transition-colors hover:text-[#D90429]"

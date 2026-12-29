@@ -1,13 +1,11 @@
 @keyframes zoomIn {
   from {
     opacity: 0;
-    transform: scale(0.92);
-    filter: blur(4px);
+    transform: translateY(14px) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
+    transform: none;
   }
 }
 
@@ -76,29 +74,24 @@
 
 .reveal-item {
   opacity: 0;
-  transform: translateY(18px) scale(0.92);
-  filter: blur(4px);
+  transform: translateY(18px) scale(0.96);
   transition:
     opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible .reveal-item {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
+  transform: none;
 }
 
 .reveal-slide-item {
   opacity: 0;
-  transform: translateX(-28px);
+  transform: translateX(-24px);
   transition:
     opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
     background-color 0.2s ease;
-  will-change: opacity, transform;
 }
 
 .reveal.is-visible .reveal-slide-item {
@@ -131,17 +124,42 @@ details[open]::details-content {
   opacity: 1;
 }
 
-@keyframes ctaPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.45), 0 12px 30px rgba(217, 4, 41, 0.25);
-  }
-  50% {
-    box-shadow: 0 0 0 10px rgba(217, 4, 41, 0), 0 16px 36px rgba(217, 4, 41, 0.32);
-  }
+@keyframes ribbonMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.btn-cta-pulse {
-  animation: ctaPulse 2.4s ease-in-out infinite;
+.ribbon-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: #171717;
+  color: #ffffff;
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ribbon-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  padding-block: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: ribbonMarquee 28s linear infinite;
+}
+
+.ribbon-marquee:hover .ribbon-marquee-track {
+  animation-play-state: paused;
+}
+
+.ribbon-marquee-chunk {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
 }
 
 @keyframes typingDot {
@@ -207,30 +225,6 @@ details[open]::details-content {
 .deploy-arrow { animation: deployArrow 2.4s ease-in-out infinite; }
 .deploy-progress { animation: progressFill 2.8s ease-in-out infinite; }
 
-@keyframes techLoop {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.tech-loop-wrap {
-  position: relative;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-}
-
-.tech-loop-track {
-  display: flex;
-  width: max-content;
-  gap: 12px;
-  padding-right: 12px;
-  animation: techLoop 18s linear infinite;
-}
-
-.tech-loop-wrap:hover .tech-loop-track {
-  animation-play-state: paused;
-}
-
 .chat-bubble-l { animation: bubbleLeft 3s ease-in-out infinite; }
 .chat-bubble-r { animation: bubbleRight 3s ease-in-out infinite; }
 .pen-nib { animation: penMove 3s ease-in-out infinite; }
@@ -268,7 +262,7 @@ details[open]::details-content {
   .animate-fade-up,
   .animate-fade-up-delay,
   .animate-fade-up-delay-2,
-  .btn-cta-pulse,
+  .ribbon-marquee-track,
   .chat-dot,
   .draw-line,
   .approve-check,
@@ -280,6 +274,9 @@ details[open]::details-content {
   .chat-bubble-r,
   .pen-nib {
     animation: none;
+  }
+  details::details-content {
+    transition: none;
   }
   .reveal,
   .reveal-item,

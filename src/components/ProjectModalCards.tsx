@@ -245,7 +245,7 @@ export default function ProjectModalCards({ projects = PROJECTS }: ProjectModalC
             closeModal()
           }
         }}
-        className="m-auto w-[min(768px,calc(100%-24px))] max-h-[calc(100%-32px)] origin-top-left overflow-hidden rounded-3xl border border-[#E8E8E8] bg-white p-2 text-black shadow-2xl backdrop:bg-black/45 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(768px,calc(100%-24px))] max-h-[calc(100%-32px)] origin-top-left overflow-y-auto rounded-3xl border border-[#E8E8E8] bg-white p-2 text-black shadow-2xl backdrop:bg-black/45 backdrop:backdrop-blur-sm"
       >
         {active && (
           <div>

@@ -1,17 +1,9 @@
 ---
 import '../styles/global.css'
-import { fetchPublic } from '../lib/cms'
+import { fetchSettings } from '../lib/cms'
 
 const { title, description } = Astro.props
-const settings = await fetchPublic<{
-  meta_title?: string
-  meta_description?: string
-  og_image?: string
-  instagram_url?: string
-  linkedin_url?: string
-  twitter_url?: string
-  github_url?: string
-}>('settings', {})
+const settings = await fetchSettings(Astro.locals)
 
 const brandName = settings.meta_title?.trim() || 'Velora Studio'
 const metaDesc =
@@ -19,6 +11,8 @@ const metaDesc =
   settings.meta_description?.trim() ||
   'Velora Studio designs and builds fast websites, web apps, and mobile experiences for growing businesses.'
 const ogImage = settings.og_image?.trim() || ''
+const canonicalUrl = `https://www.velorastudio.web.id${Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '')}`
+const isHome = Astro.url.pathname === '/'
 
 const socials = [
   { label: 'Instagram', href: settings.instagram_url?.trim() || 'https://instagram.com' },
@@ -26,6 +20,19 @@ const socials = [
   { label: 'Twitter', href: settings.twitter_url?.trim() || 'https://x.com' },
   { label: 'GitHub', href: settings.github_url?.trim() || 'https://github.com' },
 ]
+
+const orgSchema = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Velora Studio',
+      url: 'https://www.velorastudio.web.id',
+      logo: 'https://www.velorastudio.web.id/brand/velora-warna-bg-putih.svg',
+      description: metaDesc,
+      email: settings.contact_email || undefined,
+      sameAs: socials.map((s) => s.href).filter((h) => h.startsWith('https://')),
+    })
+  : ''
 
 const menu = [
   ['/', 'Home', ''],
@@ -47,14 +54,23 @@ const megaServices = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/brand/velora-warna-bg-putih.svg" />
+    <link rel="apple-touch-icon" href="/brand/velora-warna-bg-putih.svg" />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
     <title>{title} | {brandName}</title>
     <meta name="description" content={metaDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={`${title} | ${brandName}`} />
     <meta property="og:description" content={metaDesc} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={`${title} | ${brandName}`} />
+    <meta name="twitter:description" content={metaDesc} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {orgSchema && <script type="application/ld+json" set:html={orgSchema} />}
   </head>
   <body class="bg-white text-[#171717] antialiased">
     <header id="site-header" class="site-header">
@@ -94,7 +110,7 @@ const megaServices = [
             <a href={h} class="py-1 no-underline hover:underline underline-offset-4">{t}</a>
           ))}
           <a
-            href="/contact"
+            href="/order"
             class="mt-2 inline-flex items-center justify-center rounded-full bg-[#D90429] px-5 py-3 text-sm font-bold text-white no-underline"
           >
             Start your project →
@@ -249,11 +265,12 @@ const megaServices = [
         flyingCta.style.fontSize = `${fs}px`
       }
 
+      let scrollTicking = false
       const onScroll = () => {
         if (!header) return
         header.classList.toggle('scrolled', window.scrollY > 40)
         const probeY = Math.min(header.offsetHeight / 2 || 32, 40)
-        const isDark = Array.from(document.querySelectorAll<HTMLElement>('[data-theme="dark"]')).some((el) => {
+        const isDark = darkSections.some((el) => {
           const rect = el.getBoundingClientRect()
           return rect.top <= probeY && rect.bottom >= probeY
         })
@@ -261,8 +278,17 @@ const megaServices = [
         updateFlyingCta()
       }
 
+      const scheduleScroll = () => {
+        if (scrollTicking) return
+        scrollTicking = true
+        requestAnimationFrame(() => {
+          onScroll()
+          scrollTicking = false
+        })
+      }
+
       onScroll()
-      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('scroll', scheduleScroll, { passive: true })
       window.addEventListener('resize', updateFlyingCta, { passive: true })
 
       if (!heroCta) {
@@ -285,17 +311,41 @@ const megaServices = [
           const key = link.dataset.mega
           if (key) openMega(key)
         })
+        link.addEventListener('focus', () => {
+          const key = link.dataset.mega
+          if (key) openMega(key)
+        })
       })
       document.querySelectorAll<HTMLElement>('nav a:not([data-mega])').forEach((link) => {
         link.addEventListener('mouseenter', closeMega)
+        link.addEventListener('focus', closeMega)
       })
       header?.addEventListener('mouseleave', closeMega)
+      header?.addEventListener('focusout', (e) => {
+        const next = (e as FocusEvent).relatedTarget as Node | null
+        if (next && header.contains(next)) return
+        closeMega()
+      })
 
       const navToggle = document.getElementById('nav-toggle')
       const mobileMenu = document.getElementById('mobile-menu')
+      const closeMobileMenu = () => {
+        if (!mobileMenu || mobileMenu.classList.contains('hidden')) return
+        mobileMenu.classList.add('hidden')
+        navToggle?.setAttribute('aria-expanded', 'false')
+      }
       navToggle?.addEventListener('click', () => {
         const isHidden = mobileMenu?.classList.toggle('hidden')
         navToggle.setAttribute('aria-expanded', String(!isHidden))
+      })
+      mobileMenu?.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', closeMobileMenu)
+      })
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMega()
+          closeMobileMenu()
+        }
       })
 
       try {
