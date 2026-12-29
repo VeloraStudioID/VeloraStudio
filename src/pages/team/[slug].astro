@@ -1,30 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import SocialLinkIcon from '../../components/SocialLinkIcon.astro'
 import { TEAM, type TeamMember } from '../../data/team'
 import { fetchPublic } from '../../lib/cms'
+import { parseTeamLinks } from '../../lib/social'
 
 const slug = Astro.params.slug ?? ''
 const toSlug = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-
-const parseLinks = (raw?: string) => {
-  if (!raw) return []
-  return raw
-    .split(/[|,]/)
-    .map((entry) => entry.trim())
-    .filter(Boolean)
-    .map((entry) => {
-      const idx = entry.indexOf(':')
-      if (idx > 0 && !entry.startsWith('http')) {
-        const label = entry.slice(0, idx).trim()
-        const url = entry.slice(idx + 1).trim()
-        const href = url.startsWith('http') ? url : `https://${url}`
-        return { label, handle: url, url: href }
-      }
-      const href = entry.startsWith('http') ? entry : `https://${entry}`
-      return { label: entry, handle: entry, url: href }
-    })
-}
 
 const apiTeam = await fetchPublic<
   Array<{ name: string; slug?: string; role: string; photo: string; links?: string; bio?: string; skills?: string[] }>
@@ -41,7 +24,7 @@ const allMembers: TeamMember[] =
           photo: m.photo || fallback?.photo || '/brand/avatar-fallback.svg',
           bio: m.bio?.trim() || fallback?.bio || `${m.name} is part of the Velora Studio team focusing on ${m.role}.`,
           skills: Array.isArray(m.skills) && m.skills.length > 0 ? m.skills : fallback?.skills || [m.role],
-          links: m.links ? parseLinks(m.links) : fallback?.links || [],
+          links: m.links ? parseTeamLinks(m.links) : fallback?.links || [],
         }
       })
     : TEAM
@@ -94,20 +77,28 @@ const others = allMembers.filter((m) => m.slug !== member.slug)
         </div>
 
         <div class="mt-8 divide-y divide-[#171717]/10 border-y border-[#171717]/10">
-          {member.links.map((link) => (
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex items-center justify-between gap-4 py-3.5 no-underline transition-colors hover:text-[#D90429]"
-            >
-              <span class="text-sm font-bold text-[#171717] group-hover:text-[#D90429]">{link.label}</span>
-              <span class="flex items-center gap-2 text-xs text-[#171717]/55">
-                <span>{link.handle}</span>
-                <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D90429]">↗</span>
-              </span>
-            </a>
-          ))}
+          {member.links.map((link) => {
+            const isMail = link.url.startsWith('mailto:')
+            return (
+              <a
+                href={link.url}
+                target={isMail ? undefined : '_blank'}
+                rel={isMail ? undefined : 'noopener noreferrer'}
+                class="group flex items-center justify-between gap-4 py-3.5 no-underline transition-colors hover:text-[#D90429]"
+              >
+                <span class="flex items-center gap-3 text-sm font-bold text-[#171717] group-hover:text-[#D90429]">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E8E8E8] bg-[#EDF2F4]/60 text-[#171717] transition-colors group-hover:border-[#D90429]/30 group-hover:bg-[#D90429]/8 group-hover:text-[#D90429]">
+                    <SocialLinkIcon url={link.url} label={link.label} class="h-4 w-4" />
+                  </span>
+                  <span>{link.label}</span>
+                </span>
+                <span class="flex min-w-0 items-center gap-2 text-xs text-[#171717]/55">
+                  <span class="truncate">{link.handle}</span>
+                  <span aria-hidden="true" class="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D90429]">↗</span>
+                </span>
+              </a>
+            )
+          })}
         </div>
 
         <div class="mt-8">
@@ -132,9 +123,10 @@ const others = allMembers.filter((m) => m.slug !== member.slug)
           class="group flex items-center gap-4 rounded-2xl border border-[#E8E8E8] bg-white p-4 no-underline transition-colors hover:border-[#171717]"
         >
           <img
-            src={other.photo}
+            src={other.photo || '/brand/avatar-fallback.svg'}
             alt={other.name}
             loading="lazy"
+            onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
             class="h-14 w-14 shrink-0 rounded-xl object-cover object-top"
           />
           <div class="min-w-0">

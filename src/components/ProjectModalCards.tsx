@@ -1,7 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
-import { PROJECTS, PROJECT_TAGS, type Project } from '../data/projects'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { PROJECTS, type Project } from '../data/projects'
 
-export default function ProjectModalCards() {
+interface ProjectModalCardsProps {
+  projects?: Project[]
+}
+
+const isExternalUrl = (url?: string) => Boolean(url && /^https?:\/\//i.test(url.trim()))
+
+export default function ProjectModalCards({ projects = PROJECTS }: ProjectModalCardsProps) {
   const [selectedTag, setSelectedTag] = useState<string>('All')
   const [query, setQuery] = useState<string>('')
   const [active, setActive] = useState<Project | null>(null)
@@ -9,8 +15,18 @@ export default function ProjectModalCards() {
   const sourceRectRef = useRef<DOMRect | null>(null)
   const busyRef = useRef(false)
 
+  const tagOptions = useMemo(() => {
+    const seen = new Set<string>()
+    for (const p of projects) {
+      for (const tag of p.tags) {
+        if (tag.trim()) seen.add(tag.trim())
+      }
+    }
+    return ['All', ...Array.from(seen)]
+  }, [projects])
+
   const q = query.trim().toLowerCase()
-  const filtered = PROJECTS.filter((p) => {
+  const filtered = projects.filter((p) => {
     const matchTag = selectedTag === 'All' || p.tags.includes(selectedTag)
     const matchQuery =
       !q ||
@@ -87,7 +103,7 @@ export default function ProjectModalCards() {
     <>
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-          {PROJECT_TAGS.map((tag) => {
+          {tagOptions.map((tag) => {
             const isSelected = selectedTag === tag
             return (
               <button
@@ -146,9 +162,13 @@ export default function ProjectModalCards() {
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E8E8E8] bg-[#EDF2F4]">
               <a href={`/portfolio/${project.slug}`} className="block h-full w-full no-underline">
                 <img
-                  src={project.image}
+                  src={project.image || '/brand/avatar-fallback.svg'}
                   alt={project.title}
                   loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null
+                    e.currentTarget.src = '/brand/avatar-fallback.svg'
+                  }}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </a>
@@ -159,7 +179,7 @@ export default function ProjectModalCards() {
                 title="Quick view"
                 className="absolute top-3 right-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-[#171717] shadow-sm transition-transform duration-200 hover:scale-110"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
@@ -191,14 +211,23 @@ export default function ProjectModalCards() {
             </div>
 
             <div className="mt-4">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#171717] underline decoration-1 underline-offset-4 hover:text-[#D90429]"
-              >
-                Visit website ↗
-              </a>
+              {isExternalUrl(project.url) ? (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#171717] underline decoration-1 underline-offset-4 hover:text-[#D90429]"
+                >
+                  Visit website ↗
+                </a>
+              ) : (
+                <a
+                  href={`/portfolio/${project.slug}`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#171717] underline decoration-1 underline-offset-4 hover:text-[#D90429]"
+                >
+                  View case study →
+                </a>
+              )}
             </div>
           </article>
         ))}
@@ -220,10 +249,26 @@ export default function ProjectModalCards() {
       >
         {active && (
           <div>
-            <div
-              className={`flex aspect-[16/7] w-full items-center justify-center rounded-2xl text-xs font-semibold uppercase tracking-widest ${active.tone}`}
-            >
-              {active.tags.join(' · ')}
+            <div className="relative aspect-[16/8] w-full overflow-hidden rounded-2xl bg-[#EDF2F4]">
+              <img
+                src={active.image || '/brand/avatar-fallback.svg'}
+                alt={active.title}
+                onError={(e) => {
+                  e.currentTarget.onerror = null
+                  e.currentTarget.src = '/brand/avatar-fallback.svg'
+                }}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+                {active.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#171717] backdrop-blur-sm"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div className="p-5 sm:p-7">
@@ -255,14 +300,16 @@ export default function ProjectModalCards() {
                 >
                   View detail page →
                 </a>
-                <a
-                  href={active.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E8E8] px-5 py-2.5 text-sm font-semibold no-underline hover:border-black"
-                >
-                  Visit website ↗
-                </a>
+                {isExternalUrl(active.url) && (
+                  <a
+                    href={active.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E8E8] px-5 py-2.5 text-sm font-semibold no-underline hover:border-black"
+                  >
+                    Visit website ↗
+                  </a>
+                )}
               </div>
             </div>
           </div>

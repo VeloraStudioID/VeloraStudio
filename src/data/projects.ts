@@ -9,6 +9,7 @@ export type Project = {
   summary: string
   description: string
   background: string
+  solution?: string
   industry: string
   duration: string
   tags: string[]
