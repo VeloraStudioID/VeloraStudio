@@ -4,18 +4,18 @@ const PROJECT_TYPES = ['Web Development', 'Mobile App', 'Desktop Software', 'UI/
 const TIMELINES = ['ASAP', '2–4 weeks', '1–2 months', 'Flexible']
 
 const COUNTRY_CODES = [
-  { code: '+62', label: 'ID +62', name: 'Indonesia' },
-  { code: '+65', label: 'SG +65', name: 'Singapore' },
-  { code: '+60', label: 'MY +60', name: 'Malaysia' },
-  { code: '+61', label: 'AU +61', name: 'Australia' },
-  { code: '+1', label: 'US +1', name: 'United States / Canada' },
-  { code: '+44', label: 'UK +44', name: 'United Kingdom' },
-  { code: '+81', label: 'JP +81', name: 'Japan' },
-  { code: '+82', label: 'KR +82', name: 'South Korea' },
-  { code: '+91', label: 'IN +91', name: 'India' },
-  { code: '+49', label: 'DE +49', name: 'Germany' },
-  { code: '+31', label: 'NL +31', name: 'Netherlands' },
-  { code: '+971', label: 'AE +971', name: 'UAE' },
+  { code: '+62', label: '🇮🇩 +62', name: 'Indonesia' },
+  { code: '+65', label: '🇸🇬 +65', name: 'Singapore' },
+  { code: '+60', label: '🇲🇾 +60', name: 'Malaysia' },
+  { code: '+61', label: '🇦🇺 +61', name: 'Australia' },
+  { code: '+1', label: '🇺🇸 +1', name: 'United States / Canada' },
+  { code: '+44', label: '🇬🇧 +44', name: 'United Kingdom' },
+  { code: '+81', label: '🇯🇵 +81', name: 'Japan' },
+  { code: '+82', label: '🇰🇷 +82', name: 'South Korea' },
+  { code: '+91', label: '🇮🇳 +91', name: 'India' },
+  { code: '+49', label: '🇩🇪 +49', name: 'Germany' },
+  { code: '+31', label: '🇳🇱 +31', name: 'Netherlands' },
+  { code: '+971', label: '🇦🇪 +971', name: 'UAE' },
 ] as const
 
 type FieldErrors = {
