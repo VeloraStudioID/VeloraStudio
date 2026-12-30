@@ -162,12 +162,12 @@ export default function ProjectModalCards({ projects = PROJECTS }: ProjectModalC
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E8E8E8] bg-[#EDF2F4]">
               <a href={`/portfolio/${project.slug}`} className="block h-full w-full no-underline">
                 <img
-                  src={project.image || '/brand/avatar-fallback.svg'}
+                  src={project.image || '/brand/project-fallback.svg'}
                   alt={project.title}
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.onerror = null
-                    e.currentTarget.src = '/brand/avatar-fallback.svg'
+                    e.currentTarget.src = '/brand/project-fallback.svg'
                   }}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
@@ -251,11 +251,11 @@ export default function ProjectModalCards({ projects = PROJECTS }: ProjectModalC
           <div>
             <div className="relative aspect-[16/8] w-full overflow-hidden rounded-2xl bg-[#EDF2F4]">
               <img
-                src={active.image || '/brand/avatar-fallback.svg'}
+                src={active.image || '/brand/project-fallback.svg'}
                 alt={active.title}
                 onError={(e) => {
                   e.currentTarget.onerror = null
-                  e.currentTarget.src = '/brand/avatar-fallback.svg'
+                  e.currentTarget.src = '/brand/project-fallback.svg'
                 }}
                 className="h-full w-full object-cover"
               />

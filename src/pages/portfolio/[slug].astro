@@ -17,9 +17,9 @@ const nextProject = allProjects[(idx + 1) % allProjects.length]
 <Layout title={project.title}>
   <section data-theme="dark" class="full-bleed relative -mt-24 flex min-h-[420px] items-end overflow-hidden bg-[#0a0a0a] pt-36 pb-14 text-white sm:min-h-[480px]">
     <img
-      src={project.image || '/brand/avatar-fallback.svg'}
+      src={project.image || '/brand/project-fallback.svg'}
       alt={project.title}
-      onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
+      onerror="this.onerror=null;this.src='/brand/project-fallback.svg';"
       class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
     />
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0a]/90 via-[#0a0a0a]/45 to-[#0a0a0a]/30"></div>
@@ -86,7 +86,7 @@ const nextProject = allProjects[(idx + 1) % allProjects.length]
             src={imgUrl}
             alt={`${project.title} gallery ${i + 1}`}
             loading="lazy"
-            onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';"
+            onerror="this.onerror=null;this.src='/brand/project-fallback.svg';"
             class="h-full w-full object-cover"
           />
         </div>
@@ -94,10 +94,10 @@ const nextProject = allProjects[(idx + 1) % allProjects.length]
     ) : (
       <>
         <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4]">
-          <img src={project.image || '/brand/avatar-fallback.svg'} alt={`${project.title} visual layout`} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" class="h-full w-full object-cover" />
+          <img src={project.image || '/brand/project-fallback.svg'} alt={`${project.title} visual layout`} loading="lazy" onerror="this.onerror=null;this.src='/brand/project-fallback.svg';" class="h-full w-full object-cover" />
         </div>
         <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-[#E8E8E8] bg-[#EDF2F4]">
-          <img src={project.image || '/brand/avatar-fallback.svg'} alt={`${project.title} mobile view`} loading="lazy" onerror="this.onerror=null;this.src='/brand/avatar-fallback.svg';" class="h-full w-full object-cover object-right-top" />
+          <img src={project.image || '/brand/project-fallback.svg'} alt={`${project.title} mobile view`} loading="lazy" onerror="this.onerror=null;this.src='/brand/project-fallback.svg';" class="h-full w-full object-cover object-right-top" />
         </div>
       </>
     )}

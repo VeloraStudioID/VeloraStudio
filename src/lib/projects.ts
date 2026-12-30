@@ -92,7 +92,7 @@ export async function fetchAllProjects(): Promise<Project[]> {
       role: 'Design & Development',
       tone: 'bg-[#EDF2F4] text-[#171717]',
       url: cleanLiveUrl,
-      image: cleanImage || '/brand/avatar-fallback.svg',
+      image: cleanImage || '/brand/project-fallback.svg',
       gallery: cleanGallery,
       results: customResults || [
         { value: 'Fast', label: 'Optimized load speed and smooth UX' },
