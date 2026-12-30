@@ -1,7 +1,7 @@
 const API_BASE =
   (typeof process !== 'undefined' && process.env?.PUBLIC_API_URL) ||
   import.meta.env.PUBLIC_API_URL ||
-  'https://453ae91e9261f6320218bf9b7bca2a1ea1f21ac7525ee63571c00f025e11c88.vercel.app/api/public'
+  ''
 
 export interface PublicSettings {
   hero_title?: string
