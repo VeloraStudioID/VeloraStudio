@@ -53,7 +53,7 @@ export default function OrderForm() {
       setProjectType('')
       setTimeline('')
       setPesan(
-        `Request ${data.ref || `#${data.id}`} received! We will contact you on WhatsApp shortly for your free consultation.`
+        'Thank you! Your request has been received. We will contact you on WhatsApp shortly for your free consultation.'
       )
     } catch (err) {
       setErrorMsg(
