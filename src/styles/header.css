@@ -85,15 +85,35 @@
   flex-direction: column;
   background: #ffffff;
   color: var(--navy);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
 }
 
-.mobile-menu.hidden {
-  display: none;
+.mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .site-header.on-dark .mobile-menu {
   background: #0a0a0a;
   color: var(--white);
+}
+
+.mobile-menu-link {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  transition-delay: var(--mm-delay, 0ms);
+}
+
+.mobile-menu.is-open .mobile-menu-link {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .header-cta {
