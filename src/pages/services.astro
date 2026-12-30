@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import { fetchPublic } from '../lib/cms'
+import { fetchAllProjects } from '../lib/projects'
 
 const fallbackCategories = [
   {
@@ -8,11 +9,11 @@ const fallbackCategories = [
     title: 'Web Development',
     desc: 'Responsive, fast websites and web applications built around your business goals.',
     items: [
-      { name: 'Website & Company Profile', desc: 'Multi-page brand websites that build trust and make inquiries effortless.', includes: 'UI/UX · Responsive Layout · SEO Structure · Contact CTA', link: '/portfolio/dapur-sari', linkLabel: 'Dapur Sari' },
-      { name: 'Landing Page', desc: 'Focused single-page layouts engineered to explain value and convert visitors.', includes: 'Lead Generation · Product Launch · Sales Page · Mobile Flow', link: '/portfolio/velora-system', linkLabel: 'Velora System' },
-      { name: 'E-Commerce & Catalog', desc: 'Organized online stores with smooth category browsing and WhatsApp checkout.', includes: 'Product Catalog · Filtering · Checkout Flow · Mobile Commerce', link: '/portfolio/toko-rumah-kita', linkLabel: 'Toko Rumah Kita' },
-      { name: 'Web App & Dashboard', desc: 'Turn complex reporting and workflows into calm, readable web applications.', includes: 'SaaS UI · Admin Panels · API Integration · Data Tables', link: '/portfolio/finly-dashboard', linkLabel: 'Finly Dashboard' },
-      { name: 'Booking System', desc: 'Online schedule, service selection, and reservation flows built for clarity.', includes: 'Schedules · Service Tiers · Instant Inquiry · Mobile-First', link: '/portfolio/klinik-sehat', linkLabel: 'Klinik Sehat' },
+      { name: 'Website & Company Profile', desc: 'Multi-page brand websites that build trust and make inquiries effortless.', includes: 'UI/UX · Responsive Layout · SEO Structure · Contact CTA', projectSlug: 'dapur-sari' },
+      { name: 'Landing Page', desc: 'Focused single-page layouts engineered to explain value and convert visitors.', includes: 'Lead Generation · Product Launch · Sales Page · Mobile Flow', projectSlug: '' },
+      { name: 'E-Commerce & Catalog', desc: 'Organized online stores with smooth category browsing and WhatsApp checkout.', includes: 'Product Catalog · Filtering · Checkout Flow · Mobile Commerce', projectSlug: 'toko-rumah-kita' },
+      { name: 'Web App & Dashboard', desc: 'Turn complex reporting and workflows into calm, readable web applications.', includes: 'SaaS UI · Admin Panels · API Integration · Data Tables', projectSlug: 'nusa-analytics' },
+      { name: 'Booking System', desc: 'Online schedule, service selection, and reservation flows built for clarity.', includes: 'Schedules · Service Tiers · Instant Inquiry · Mobile-First', projectSlug: 'klinik-sehat' },
     ],
   },
   {
@@ -20,11 +21,11 @@ const fallbackCategories = [
     title: 'Mobile App',
     desc: 'Intuitive iOS and Android applications crafted for speed and everyday usability.',
     items: [
-      { name: 'Business App', desc: 'Customer-facing mobile apps that streamline services and boost retention.', includes: 'iOS & Android · User Flows · Push Ready · Clean UI', link: '/portfolio/habit-loop', linkLabel: 'Habit Loop' },
-      { name: 'Mobile Commerce', desc: 'Fast mobile shopping experiences with smooth browsing and ordering.', includes: 'Catalog · Cart & Checkout · Order Status · Mobile UX', link: '/portfolio/toko-rumah-kita', linkLabel: 'Toko Rumah Kita' },
-      { name: 'Internal & Field App', desc: 'Lightweight mobile tools for teams working on the move or in the field.', includes: 'Task Check-in · Data Capture · Offline Ready · Simple UI', link: '/portfolio/klinik-sehat', linkLabel: 'Klinik Sehat' },
-      { name: 'Productivity & Lifestyle App', desc: 'Calm, distraction-free apps designed around daily habits and routines.', includes: 'Habit Tracking · Streaks · Prototyping · Mobile UI Kit', link: '/portfolio/habit-loop', linkLabel: 'Habit Loop' },
-      { name: 'Mobile Game', desc: 'Engaging casual mobile game interfaces, assets, and interactive flows.', includes: 'Game UI · Motion Feel · Cross-Platform · Polish', link: '/order', linkLabel: 'Start a brief' },
+      { name: 'Business App', desc: 'Customer-facing mobile apps that streamline services and boost retention.', includes: 'iOS & Android · User Flows · Push Ready · Clean UI', projectSlug: 'kopi-senja' },
+      { name: 'Mobile Commerce', desc: 'Fast mobile shopping experiences with smooth browsing and ordering.', includes: 'Catalog · Cart & Checkout · Order Status · Mobile UX', projectSlug: 'toko-rumah-kita' },
+      { name: 'Internal & Field App', desc: 'Lightweight mobile tools for teams working on the move or in the field.', includes: 'Task Check-in · Data Capture · Offline Ready · Simple UI', projectSlug: 'klinik-sehat' },
+      { name: 'Productivity & Lifestyle App', desc: 'Calm, distraction-free apps designed around daily habits and routines.', includes: 'Habit Tracking · Streaks · Prototyping · Mobile UI Kit', projectSlug: '' },
+      { name: 'Mobile Game', desc: 'Engaging casual mobile game interfaces, assets, and interactive flows.', includes: 'Game UI · Motion Feel · Cross-Platform · Polish', projectSlug: '' },
     ],
   },
   {
@@ -32,11 +33,11 @@ const fallbackCategories = [
     title: 'Desktop Software',
     desc: 'Reliable, fast desktop applications tailored for daily business operations and creative work.',
     items: [
-      { name: 'Point of Sale & Inventory', desc: 'Fast cashier workflows, stock tracking, and sales reporting in one desktop app.', includes: 'POS Flow · Stock Management · Receipts · Reporting', link: '/order', linkLabel: 'Request quote' },
-      { name: 'Business Management', desc: 'Internal operations software built to replace messy spreadsheets.', includes: 'Dashboards · Staff Roles · Export Reports · Workflows', link: '/portfolio/finly-dashboard', linkLabel: 'Finly Dashboard' },
-      { name: 'Audio & Creative Tools', desc: 'Focused creative utilities with responsive controls and clean dark interfaces.', includes: 'Custom Controls · Low-Latency UI · Presets · Export', link: '/order', linkLabel: 'Request quote' },
-      { name: 'Automation & Utility', desc: 'Lightweight desktop tools that automate repetitive daily tasks.', includes: 'Batch Tasks · File Workflows · Shortcuts · Cross-Platform', link: '/order', linkLabel: 'Request quote' },
-      { name: 'Desktop Customization', desc: 'Tailored themes, widgets, and productivity interfaces for modern desktops.', includes: 'Custom Themes · Widgets · Minimal UI · Fast Runtime', link: '/order', linkLabel: 'Request quote' },
+      { name: 'Point of Sale & Inventory', desc: 'Fast cashier workflows, stock tracking, and sales reporting in one desktop app.', includes: 'POS Flow · Stock Management · Receipts · Reporting', projectSlug: 'sinar-pos' },
+      { name: 'Business Management', desc: 'Internal operations software built to replace messy spreadsheets.', includes: 'Dashboards · Staff Roles · Export Reports · Workflows', projectSlug: 'nusa-analytics' },
+      { name: 'Audio & Creative Tools', desc: 'Focused creative utilities with responsive controls and clean dark interfaces.', includes: 'Custom Controls · Low-Latency UI · Presets · Export', projectSlug: '' },
+      { name: 'Automation & Utility', desc: 'Lightweight desktop tools that automate repetitive daily tasks.', includes: 'Batch Tasks · File Workflows · Shortcuts · Cross-Platform', projectSlug: '' },
+      { name: 'Desktop Customization', desc: 'Tailored themes, widgets, and productivity interfaces for modern desktops.', includes: 'Custom Themes · Widgets · Minimal UI · Fast Runtime', projectSlug: '' },
     ],
   },
 ]
@@ -48,7 +49,21 @@ const fallbackFaqs = [
   { q: 'What if I’m not sure which service I need?', a: 'Choose Free Consultation on our order page and leave your WhatsApp number — we will help you plan.' },
 ]
 
-const apiServices = await fetchPublic<Array<{ code: string; title: string; items: string[] }>>('services', [])
+const [apiServices, liveProjects, apiFaqs] = await Promise.all([
+  fetchPublic<Array<{ code: string; title: string; items: string[] }>>('services', []),
+  fetchAllProjects(),
+  fetchPublic<Array<{ q: string; a: string; category?: string }>>('faq', []),
+])
+
+const projectBySlug = new Map(liveProjects.map((p) => [p.slug, p]))
+const resolveLink = (slug?: string) => {
+  const found = slug ? projectBySlug.get(slug) : undefined
+  if (found) {
+    return { link: `/portfolio/${found.slug}`, linkLabel: found.title }
+  }
+  return { link: '/order', linkLabel: 'Request quote' }
+}
+
 const categories =
   apiServices.length > 0
     ? apiServices.map((grp, idx) => {
@@ -60,21 +75,34 @@ const categories =
           desc: base.desc,
           items: grp.items.map((name) => {
             const matched = baseItems.find((x) => x.name.toLowerCase() === name.toLowerCase())
-            return (
-              matched ?? {
-                name,
-                desc: `Custom ${name.toLowerCase()} designed and built by Velora Studio.`,
-                includes: 'UI/UX · Development · QA · Handover',
-                link: '/order',
-                linkLabel: 'Request quote',
+            if (matched) {
+              return {
+                name: matched.name,
+                desc: matched.desc,
+                includes: matched.includes,
+                ...resolveLink(matched.projectSlug),
               }
-            )
+            }
+            return {
+              name,
+              desc: `Custom ${name.toLowerCase()} designed and built by Velora Studio.`,
+              includes: 'UI/UX · Development · QA · Handover',
+              link: '/order',
+              linkLabel: 'Request quote',
+            }
           }),
         }
       })
-    : fallbackCategories
+    : fallbackCategories.map((cat) => ({
+        ...cat,
+        items: cat.items.map((item) => ({
+          name: item.name,
+          desc: item.desc,
+          includes: item.includes,
+          ...resolveLink(item.projectSlug),
+        })),
+      }))
 
-const apiFaqs = await fetchPublic<Array<{ q: string; a: string; category?: string }>>('faq', [])
 const serviceFaqs = apiFaqs.filter((f) => f.category === 'services')
 const faqs = serviceFaqs.length > 0 ? serviceFaqs : apiFaqs.length > 0 ? apiFaqs : fallbackFaqs
 ---
