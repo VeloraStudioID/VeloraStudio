@@ -846,16 +846,21 @@ const steps = [
     }
 
     const reveals = document.querySelectorAll<HTMLElement>('.reveal')
+    const tickerDone = new WeakSet<HTMLElement>()
     if (reduced) {
       reveals.forEach((el) => el.classList.add('is-visible'))
     } else {
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return
-            entry.target.classList.add('is-visible')
-            entry.target.querySelectorAll<HTMLElement>('[data-ticker]').forEach(runTicker)
-            io.unobserve(entry.target)
+            entry.target.classList.toggle('is-visible', entry.isIntersecting)
+            if (entry.isIntersecting) {
+              entry.target.querySelectorAll<HTMLElement>('[data-ticker]').forEach((el) => {
+                if (tickerDone.has(el)) return
+                tickerDone.add(el)
+                runTicker(el)
+              })
+            }
           })
         },
         { threshold: 0.05, rootMargin: '0px 0px -6% 0px' }
